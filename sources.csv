@@ -1,1 +1,5 @@
-source_id,title,institution,year,source_type,country,topic,url,license_status,research_notes.
+source_id,title,institution,year,source_type,country,topic,url,license_status,research_notes
+SRC001,Bienestar Autorreportado (BIARE),INEGI,,dataset,México,bienestar subjetivo,https://www.inegi.org.mx/programas/biare/,por verificar,Identificar cuestionarios bases de datos y metodología disponibles
+SRC002,World Happiness Report,Wellbeing Research Centre,,report,Internacional,medición de felicidad,https://worldhappiness.report/,por verificar,Revisar metodología indicadores y comparabilidad internacional
+SRC003,How's Life?,OECD,,report,Internacional,bienestar y políticas públicas,https://www.oecd.org/en/topics/well-being-and-beyond-gdp.html,por verificar,Examinar indicadores de bienestar y su uso en políticas públicas
+SRC004,Salud mental,Organización Mundial de la Salud,,report,Internacional,salud mental y malestar,https://www.who.int/health-topics/mental-health,por verificar,Localizar informes pertinentes al periodo 2011-2026
