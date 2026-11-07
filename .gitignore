@@ -218,3 +218,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =================================
+# LABORATORIO BIARE Y SALUD MENTAL
+# =================================
+
+# Microdatos originales y procesados
+/data/raw/*
+!/data/raw/.gitkeep
+
+/data/processed/*
+!/data/processed/.gitkeep
+
+/data/interim/*
+!/data/interim/.gitkeep
+
+# Archivos estadísticos y bases locales
+*.sav
+*.dta
+*.dbf
+
+# Información confidencial
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# Archivos temporales
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
