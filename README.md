@@ -1,47 +1,118 @@
-# laboratorio-felicidad-salud-mental-mexico
-Laboratorio de investigación documental, estadística y bioética sobre felicidad, salud mental y política pública en México.
-# Laboratorio de investigación: felicidad, salud mental y política pública en México
+# Felicidad, bienestar subjetivo y salud mental en México
 
-**Investigación documental, análisis de datos y reflexión bioética**
+## Laboratorio de investigación y análisis de datos
 
-## Presentación
+**Investigador:** José Eduardo Lazo Vela  
+**País:** México  
+**Fuente estadística principal:** Instituto Nacional de Estadística y Geografía (INEGI)  
+**Base de análisis:** Módulo de Bienestar Autorreportado (BIARE), noviembre de 2024.
 
-Este laboratorio estudia la construcción de la felicidad y el bienestar como problemas públicos, objetos de conocimiento científico y posibles instrumentos de intervención política. Su propósito es examinar las relaciones entre las mediciones del bienestar subjetivo, los discursos institucionales sobre la salud mental y las transformaciones culturales en la interpretación del malestar social en México.
+---
 
-El proyecto articula filosofía, sociología, análisis documental, estadística descriptiva y bioética global. Busca desarrollar procedimientos transparentes y reproducibles para estudiar las fuentes, los indicadores y las categorías mediante los cuales las instituciones definen, miden y gestionan la felicidad, el bienestar y la salud mental.
+## 1. Presentación
 
-## Pregunta de investigación
+Este repositorio reúne un proyecto de investigación documental y cuantitativa sobre felicidad, bienestar subjetivo y malestar social en México.
 
-¿Cómo se construye discursivamente la felicidad como problema público en México y qué efectos produce esta construcción en la interpretación cultural del malestar social?
+El objetivo es construir un espacio reproducible de análisis de información estadística pública para examinar cómo se mide y distribuye el bienestar autorreportado, así como explorar sus relaciones con las condiciones sociales y culturales.
 
-## Objetivo general
+El proyecto parte de una perspectiva crítica de la bioética y las ciencias sociales, interesada en las formas contemporáneas de producción, medición y gobierno de la felicidad.
 
-Analizar sociológicamente la felicidad como problema público y dispositivo cultural en México durante el periodo 2011–2026, mediante el estudio de fuentes documentales, indicadores de bienestar y discursos institucionales relacionados con la salud mental y las políticas públicas.
+## 2. Objetivo general
 
-## Líneas de trabajo
+Analizar las dimensiones del bienestar subjetivo registradas por el INEGI mediante el módulo BIARE de noviembre de 2024, documentando los procedimientos de integración, ponderación, validación y visualización de los microdatos.
 
-1. **Historia y retórica de la felicidad:** evolución de las categorías, los indicadores y los discursos científicos sobre el bienestar.
-2. **Salud mental y malestar social:** relaciones entre condiciones sociales, bienestar subjetivo y discursos institucionales sobre la salud mental.
-3. **Política pública y medición:** análisis de encuestas, informes, estrategias y marcos internacionales.
-4. **Bioética y gobernanza de datos:** autonomía, privacidad, vulnerabilidad, justicia y riesgos de convertir las experiencias subjetivas en datos para la intervención institucional o comercial.
+## 3. Fuente de información
 
-## Método
+Se utilizan los microdatos públicos del BIARE correspondientes a noviembre de 2024:
 
-El laboratorio combinará análisis documental cualitativo, registro sistemático de fuentes, análisis estadístico descriptivo y visualización de datos. Cada análisis deberá documentar la procedencia de las fuentes, las variables utilizadas, los procedimientos de transformación y las limitaciones de los resultados.
+- Base de cuestionario BIARE.
+- Base sociodemográfica.
+- Base de vivienda.
 
-Las asociaciones estadísticas no se interpretarán automáticamente como relaciones causales. Las hipótesis críticas se contrastarán con la evidencia disponible.
+También se consulta la documentación metodológica y los indicadores oficiales publicados por el INEGI.
 
-## Principios de trabajo
+## 4. Procesamiento de datos
 
-- Trazabilidad de las fuentes y referencias verificables.
-- Transparencia metodológica y reproducibilidad.
-- Respeto a los derechos de autor y las licencias de datos.
-- Protección de datos personales y sensibles.
-- Distinción entre resultados empíricos, interpretación teórica y juicio normativo.
-- Comunicación clara de incertidumbres y limitaciones.
+Se realizó:
 
-## Estado del proyecto
+1. Revisión de las bases originales.
+2. Identificación de variables y claves de integración.
+3. Vinculación de registros mediante identificadores comunes.
+4. Normalización de identificadores territoriales.
+5. Integración de información sociodemográfica y de vivienda.
+6. Incorporación de variables relacionadas con el diseño muestral.
+7. Cálculo de estadísticos descriptivos simples y ponderados.
+8. Elaboración de gráficas y validaciones con cifras oficiales.
 
-**Fase inicial:** organización del inventario documental, identificación de fuentes oficiales y diseño de la estructura de datos.
+La base integrada definitiva contiene 1,999 registros y 67 variables.
 
-Los análisis y resultados se incorporarán conforme se verifiquen las fuentes y los procedimientos empleados.
+## 5. Resultados
+
+El análisis descriptivo identifica diferencias entre los ámbitos personales y los ámbitos colectivos de satisfacción.
+
+Entre los resultados ponderados destacan:
+
+- Vivienda: 8.79.
+- Relaciones personales: 8.73.
+- Actividad principal: 8.70.
+- Logros: 8.66.
+- Ciudad: 7.24.
+- País: 6.95.
+- Seguridad ciudadana: 5.45.
+
+Estos resultados son descriptivos y no permiten establecer relaciones causales.
+
+## 6. Validación estadística
+
+Se comparó el cálculo ponderado de P1 con el indicador publicado por el INEGI para el cuarto trimestre de 2024.
+
+La proximidad de ambos valores constituye una validación favorable del procedimiento de integración y ponderación para ese indicador.
+
+La equivalencia conceptual entre P1 y el indicador oficial requiere confirmación documental adicional.
+
+## 7. Limitaciones metodológicas
+
+La documentación del INEGI describe un diseño probabilístico, estratificado y por conglomerados.
+
+Sin embargo, los microdatos públicos utilizados no contienen una variable explícita que identifique el estrato muestral de cada UPM.
+
+Por esta razón, los resultados presentados no incluyen todavía errores estándar ni intervalos de confianza calculados para todas las variables bajo el diseño complejo.
+
+Se encuentra pendiente obtener del INEGI la correspondencia oficial entre UPM y estratos.
+
+## 8. Estructura del repositorio
+
+```text
+data/
+  processed/
+results/
+figures/
+```
+
+- `data/processed/`: bases integradas y documentación del procesamiento.
+- `results/`: resultados descriptivos y validaciones.
+- `figures/`: visualizaciones del análisis.
+
+## 9. Perspectiva de investigación
+
+El proyecto se inscribe en una línea de investigación crítica sobre la felicidad como problema público, la cultura terapéutica, la medicalización de la vida y las formas contemporáneas de gobierno del bienestar.
+
+Entre sus referentes teóricos se encuentran los trabajos de Ashley Frawley, William Davies, Eva Illouz, Edgar Cabanas, Barbara Ehrenreich y Michel Foucault.
+
+Los indicadores de bienestar subjetivo no se consideran diagnósticos clínicos de salud mental.
+
+## 10. Reproducibilidad y ética
+
+El proyecto utiliza información estadística pública y no busca identificar a las personas participantes.
+
+Se procura conservar la trazabilidad de las fuentes, distinguir los datos originales de los procesados y documentar las decisiones metodológicas.
+
+Los resultados deben interpretarse considerando el alcance de la muestra y las limitaciones del diseño estadístico.
+
+## 11. Autoría
+
+**José Eduardo Lazo Vela**
+
+ORCID: https://orcid.org/0009-0003-2110-8520
+
+GitHub: https://github.com/EXIVL
