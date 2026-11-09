@@ -14,8 +14,8 @@ del INEGI, correspondientes a noviembre de 2024.
 
 ## Archivos principales
 
-- `biare_personas_integrada_1124.csv`
-- `biare_personas_integrada_diseno_1124.csv`
+- `biare_personas_integrada_diseno_1124.csv`: base integrada definitiva para el análisis, con variables de personas, cuestionario, vivienda y diseño muestral.
+- `METODOLOGIA_INTEGRACION.md`: documentación del procedimiento de integración, las decisiones técnicas y las limitaciones metodológicas.
 
 ## Consideraciones
 
