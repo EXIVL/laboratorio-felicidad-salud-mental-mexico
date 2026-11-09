@@ -11,6 +11,7 @@ Esta carpeta reúne los resultados del análisis descriptivo de los microdatos d
 | `validacion_P1_INEGI_1124.csv` | Comparación del indicador P1 con la cifra publicada por INEGI. |
 | `validacion_balance_afectivo_INEGI_1124.csv` | Revisión de los indicadores del balance afectivo. |
 | `validacion_eudaimonia_INEGI_1124.csv` | Revisión de los indicadores de eudaimonía. |
+| `VALIDACION_INEGI.md` | Documentación de la comparación de resultados con cifras oficiales del INEGI y sus limitaciones. |
 
 ## Hallazgos descriptivos
 
