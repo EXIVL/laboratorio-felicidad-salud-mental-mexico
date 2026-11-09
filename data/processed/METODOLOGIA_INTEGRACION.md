@@ -10,28 +10,33 @@ Se utilizaron los microdatos públicos del Módulo de Bienestar Autorreportado (
 
 ## 2. Integración de registros
 
-La integración se realizó mediante las siguientes claves:
+La integración se realizó mediante identificadores de las bases:
 
 `PER`, `N_ENT`, `FOL`, `ENT`, `CON`, `V_SEL`, `N_HOG`, `H_MUD` y `N_REN`.
 
-Se verificó que los 1,999 registros del cuestionario BIARE correspondieran a los 1,999 registros de personas seleccionadas en la base sociodemográfica.
+Se verificó la correspondencia de los 1,999 registros del cuestionario BIARE con los 1,999 registros de personas seleccionadas en la base sociodemográfica.
 
 ## 3. Vinculación con la base de vivienda
 
 Se identificó una discrepancia inicial en el formato de la variable `ENT`, relacionada con la conservación de ceros a la izquierda.
 
-Para resolverla se normalizó el identificador mediante un formato de dos dígitos. Después de esta corrección se consiguió vincular la totalidad de los 1,999 registros con la información de vivienda.
+Para resolverla se normalizó el identificador mediante un formato de dos dígitos. Después de esta corrección se consiguió vincular los 1,999 registros con la información de vivienda.
 
-## 4. Variables de diseño recuperadas
+## 4. Variables de ponderación y diseño muestral
 
-Se incorporaron las variables:
+La base integrada conserva las siguientes variables:
 
-- `UPM`: unidad primaria de muestreo.
-- `AREA`: campo exclusivo del sistema.
-- `TIPO`: tipo de selección de vivienda.
+- `FAC_MOD`: factor de expansión correspondiente al módulo BIARE.
 - `FACTOR`: factor de expansión de vivienda.
+- `UPM`: unidad primaria de muestreo.
+- `AREA`: campo exclusivo del sistema; no se utiliza como sustituto del estrato muestral.
+- `TIPO`: tipo de selección de vivienda.
 
-La base integrada también conserva los factores de expansión correspondientes a los módulos.
+Para el cálculo de las medias ponderadas de los indicadores analizados se utilizó `FAC_MOD`.
+
+Esta decisión se comprobó mediante la reproducción del indicador P1. El cálculo con `FAC_MOD` produjo una media ponderada de 8.581918119, mientras que el cálculo con `FACTOR` produjo 8.604328043.
+
+La estimación obtenida con `FAC_MOD` coincide, al redondeo, con el valor oficial publicado por el INEGI (8.581918).
 
 ## 5. Resultado de la integración
 
@@ -51,7 +56,15 @@ Aunque la documentación metodológica describe un diseño estratificado y por c
 
 Se encuentra pendiente solicitar al INEGI la correspondencia oficial entre UPM y estratos para completar la especificación del diseño complejo.
 
+La coincidencia del indicador P1 con la cifra oficial constituye una comprobación favorable del procedimiento de ponderación para ese indicador, pero no demuestra por sí sola que todas las estimaciones tengan la misma precisión estadística.
+
 ## 7. Criterio de reproducibilidad
+
+Se generó una base integrada independiente para evitar modificar las fuentes primarias.
+
+Los resultados derivados deben poder rastrearse hasta los microdatos, las variables de ponderación y las claves de integración aquí descritas.
+
+Los archivos originales deben conservarse sin modificaciones y sus descargas deben registrarse en el inventario de fuentes correspondiente.
 
 Se conservaron los archivos originales y se generó una base integrada independiente para evitar modificar las fuentes primarias.
 
