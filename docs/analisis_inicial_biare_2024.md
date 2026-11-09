@@ -1,9 +1,8 @@
-
 # Análisis exploratorio de BIARE 2024
 
 ## Pregunta de investigación
 
-¿Cómo se relaciona la satisfacción con la vida con el bienestar emocional y la percepción de las condiciones de vida en México?
+¿Cómo se relaciona la satisfacción con la vida con el bienestar emocional y la percepción de las condiciones de vida en las áreas urbanas de México?
 
 ## Fuente
 
@@ -11,30 +10,38 @@ INEGI. Módulo de Bienestar Autorreportado (BIARE), noviembre de 2024.
 
 ## Unidad de análisis
 
-Persona entrevistada en el módulo BIARE, sujeta a verificación de la estructura y los criterios de inclusión.
+Personas de 18 años y más entrevistadas en el módulo BIARE. La base integrada de trabajo contiene 1,999 registros.
 
-## Variables propuestas
+## Cobertura y diseño
 
-- P1: satisfacción actual con la vida.
-- P4_7: preocupación, ansiedad o estrés.
-- P4_10: tristeza, depresión o abatimiento.
-- P5_2: satisfacción con la salud.
-- P5_7: satisfacción con la seguridad ciudadana.
-- P5_12: satisfacción con el país.
-- FAC_MOD: factor de expansión del módulo.
+El levantamiento corresponde a 32 áreas urbanas. El diseño es probabilístico, multietápico y por conglomerados. Se utilizaron los factores de expansión disponibles para los análisis descriptivos ponderados.
 
-## Método inicial
+## Variables y dimensiones analizadas
 
-Análisis descriptivo de las distribuciones de respuesta y exploración de asociaciones entre variables.
+- P1: satisfacción con la vida.
+- P5: satisfacción con distintos ámbitos de la vida.
+- Indicadores de bienestar eudaimónico.
+- Estados afectivos positivos y negativos.
+- Balance afectivo.
 
-## Precauciones
+## Método
 
-- Verificar códigos y valores ausentes.
-- Documentar el diseño muestral y los factores de expansión.
+Integración de archivos de microdatos, revisión de consistencia, análisis descriptivo ponderado y elaboración de indicadores y visualizaciones.
+
+Se realizó una validación de la estimación de P1 frente al resultado publicado por INEGI.
+
+## Resultados
+
+Los resultados descriptivos, las validaciones y las visualizaciones se encuentran documentados en las carpetas `results/` y `figures/`.
+
+## Precauciones metodológicas
+
 - No interpretar asociaciones como relaciones causales.
 - No equiparar estados emocionales autorreportados con diagnósticos clínicos.
-- Verificar las condiciones de reutilización y redistribución de los datos.
+- No generalizar los resultados a toda la población nacional: la cobertura corresponde a 32 áreas urbanas.
+- No atribuir errores estándar o intervalos de confianza propios del diseño complejo sin contar con la información completa del diseño muestral.
+- Documentar los factores de expansión y las decisiones de integración.
 
-## Estado
+## Estado del análisis
 
-Diseño preliminar. Los resultados se incorporarán después de verificar y procesar los microdatos.
+Análisis exploratorio procesado. La base integrada, los resultados descriptivos, las validaciones y las visualizaciones están documentados en el repositorio.
