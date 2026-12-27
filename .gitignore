@@ -250,3 +250,22 @@ credentials/
 *.bak
 .DS_Store
 Thumbs.db
+
+# =================================
+# PROTECCIÓN ADICIONAL DE MICRODATOS
+# =================================
+
+# Bases individuales BIARE: impedir publicación fuera de las carpetas protegidas
+biare_personas_integrada*.csv
+biare_cb_*.csv
+biare_cs_*.csv
+biare_viv_*.csv
+*microdatos*.csv
+
+# Otros formatos habituales de bases individuales
+*.por
+*.sas7bdat
+*.rds
+*.rdata
+*.parquet
+*.feather

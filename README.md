@@ -1,118 +1,131 @@
-# Felicidad, bienestar subjetivo y salud mental en México
-
-## Laboratorio de investigación y análisis de datos
+# Laboratorio de investigación sobre felicidad y salud mental en México
 
 **Investigador:** José Eduardo Lazo Vela  
 **País:** México  
-**Fuente estadística principal:** Instituto Nacional de Estadística y Geografía (INEGI)  
-**Base de análisis:** Módulo de Bienestar Autorreportado (BIARE), noviembre de 2024.
+**Líneas de investigación:** felicidad, bienestar subjetivo, salud mental, bioética, filosofía y políticas públicas.
 
 ---
 
 ## 1. Presentación
 
-Este repositorio reúne un proyecto de investigación documental y cuantitativa sobre felicidad, bienestar subjetivo y malestar social en México.
+Este laboratorio desarrolla investigación documental, filosófica y cuantitativa sobre la felicidad, el bienestar subjetivo y la salud mental en México.
 
-El objetivo es construir un espacio reproducible de análisis de información estadística pública para examinar cómo se mide y distribuye el bienestar autorreportado, así como explorar sus relaciones con las condiciones sociales y culturales.
+Su propósito es examinar cómo se definen, investigan, miden y utilizan estas nociones en los ámbitos académico, científico e institucional. El proyecto combina herramientas de análisis de datos con una perspectiva crítica de la filosofía, la bioética y las ciencias sociales.
 
-El proyecto parte de una perspectiva crítica de la bioética y las ciencias sociales, interesada en las formas contemporáneas de producción, medición y gobierno de la felicidad.
+La investigación no presupone que la medición del bienestar constituya por sí misma una imposición normativa. Busca estudiar sus fundamentos, alcances, límites y posibles implicaciones éticas y políticas.
 
-## 2. Objetivo general
+## 2. Objetivos
 
-Analizar las dimensiones del bienestar subjetivo registradas por el INEGI mediante el módulo BIARE de noviembre de 2024, documentando los procedimientos de integración, ponderación, validación y visualización de los microdatos.
+- Examinar las formas contemporáneas de conceptualizar y medir la felicidad y el bienestar subjetivo.
+- Desarrollar análisis reproducibles a partir de fuentes oficiales y documentación pública.
+- Investigar las relaciones entre bienestar subjetivo, salud mental y condiciones sociales.
+- Analizar críticamente los presupuestos antropológicos, éticos y normativos presentes en los discursos sobre felicidad.
+- Facilitar la trazabilidad de las fuentes, los procedimientos y los resultados.
 
-## 3. Fuente de información
+## 3. Fuentes de información
 
-Se utilizan los microdatos públicos del BIARE correspondientes a noviembre de 2024:
+Una de las fuentes principales de trabajo es el módulo de Bienestar Autorreportado (BIARE) del Instituto Nacional de Estadística y Geografía (INEGI), particularmente el levantamiento de noviembre de 2024.
 
-- Base de cuestionario BIARE.
-- Base sociodemográfica.
-- Base de vivienda.
+La documentación y los datos originales deben obtenerse directamente de la fuente oficial:
 
-También se consulta la documentación metodológica y los indicadores oficiales publicados por el INEGI.
+- [INEGI — Investigación sobre bienestar autorreportado (BIARE)](https://www.inegi.org.mx/investigacion/bienestar/)
 
-## 4. Procesamiento de datos
+Los microdatos originales se utilizan localmente para los ejercicios de procesamiento y análisis. **Este repositorio no distribuye microdatos individuales ni bases integradas a nivel de persona.**
 
-Se realizó:
+## 4. Análisis de BIARE 2024
 
-1. Revisión de las bases originales.
-2. Identificación de variables y claves de integración.
-3. Vinculación de registros mediante identificadores comunes.
-4. Normalización de identificadores territoriales.
-5. Integración de información sociodemográfica y de vivienda.
-6. Incorporación de variables relacionadas con el diseño muestral.
-7. Cálculo de estadísticos descriptivos simples y ponderados.
-8. Elaboración de gráficas y validaciones con cifras oficiales.
+El trabajo inicial comprende la revisión e integración de los archivos de cuestionario básico, cuestionario de satisfacción y archivo de vivienda correspondientes al levantamiento de noviembre de 2024.
 
-La base integrada definitiva contiene 1,999 registros y 67 variables.
+Los procedimientos incluyen:
 
-## 5. Resultados
+- Revisión de estructuras, variables y diccionarios.
+- Identificación y comprobación de claves de integración.
+- Revisión de consistencia entre archivos.
+- Exploración de indicadores de satisfacción con la vida, eudaimonía, estados afectivos y satisfacción con distintos ámbitos.
+- Cálculo de estadísticas descriptivas y estimaciones ponderadas.
+- Elaboración de visualizaciones y documentación metodológica.
 
-El análisis descriptivo identifica diferencias entre los ámbitos personales y los ámbitos colectivos de satisfacción.
+Los resultados publicados en este repositorio son agregados. No se incluyen registros individuales.
 
-Entre los resultados ponderados destacan:
+## 5. Alcances y limitaciones
 
-- Vivienda: 8.79.
-- Relaciones personales: 8.73.
-- Actividad principal: 8.70.
-- Logros: 8.66.
-- Ciudad: 7.24.
-- País: 6.95.
-- Seguridad ciudadana: 5.45.
+Los resultados deben interpretarse de acuerdo con las características del levantamiento, su cobertura y la documentación metodológica disponible.
 
-Estos resultados son descriptivos y no permiten establecer relaciones causales.
+La coincidencia de una estimación puntual con un resultado oficial constituye una comprobación favorable para ese indicador, pero no demuestra por sí sola la validez de todas las estimaciones ni la reproducción completa del diseño estadístico.
 
-## 6. Validación estadística
+En particular:
 
-Se comparó el cálculo ponderado de P1 con el indicador publicado por el INEGI para el cuarto trimestre de 2024.
+- La cobertura del ejercicio no permite extrapolar automáticamente los resultados a toda la población nacional.
+- La reproducción de errores estándar e intervalos de confianza requiere información completa sobre el diseño muestral.
+- Los indicadores de bienestar autorreportado no constituyen diagnósticos clínicos ni medidas directas de salud mental.
+- Las asociaciones descriptivas no demuestran relaciones causales.
 
-La proximidad de ambos valores constituye una validación favorable del procedimiento de integración y ponderación para ese indicador.
+Estas limitaciones forman parte de la interpretación de los resultados y se documentan en los materiales del proyecto.
 
-La equivalencia conceptual entre P1 y el indicador oficial requiere confirmación documental adicional.
+## 6. Perspectiva teórica y crítica
 
-## 7. Limitaciones metodológicas
+El laboratorio aborda la felicidad como un problema filosófico, ético, científico y político.
 
-La documentación del INEGI describe un diseño probabilístico, estratificado y por conglomerados.
+Entre sus líneas de trabajo se encuentran la genealogía de los valores, la investigación contemporánea sobre felicidad, la cultura terapéutica, la medicalización de la vida y las relaciones entre conocimiento científico y normatividad social.
 
-Sin embargo, los microdatos públicos utilizados no contienen una variable explícita que identifique el estrato muestral de cada UPM.
+El marco filosófico incluye la obra de Friedrich Nietzsche y la interpretación de *homo natura* desarrollada por Vanessa Lemm. También se consideran aportaciones de la bioética, la filosofía de la ciencia y la crítica social.
 
-Por esta razón, los resultados presentados no incluyen todavía errores estándar ni intervalos de confianza calculados para todas las variables bajo el diseño complejo.
+Entre los autores de referencia se encuentran Ashley Frawley, William Davies, Eva Illouz, Edgar Cabanas, Barbara Ehrenreich y Michel Foucault.
 
-Se encuentra pendiente obtener del INEGI la correspondencia oficial entre UPM y estratos.
+La perspectiva crítica no sustituye el análisis empírico: permite formular preguntas sobre los conceptos, los instrumentos y los usos sociales de sus resultados.
 
-## 8. Estructura del repositorio
+## 7. Estructura del repositorio
 
 ```text
-data/
-  processed/
-results/
-figures/
+laboratorio-felicidad-salud-mental-mexico/
+│
+├── data/
+│   ├── metadata/       # Inventario y registro de fuentes
+│   ├── processed/      # Documentación metodológica
+│   └── raw/            # Instrucciones sobre fuentes originales
+│
+├── docs/               # Documentación y análisis
+│
+├── figures/            # Visualizaciones del proyecto
+│
+├── results/            # Resultados estadísticos agregados
+│
+├── scripts/            # Código de procesamiento y análisis
+│
+├── sources.csv         # Inventario de fuentes
+├── requirements.txt    # Dependencias de Python
+└── README.md           # Presentación del laboratorio
 ```
 
-- `data/processed/`: bases integradas y documentación del procesamiento.
-- `results/`: resultados descriptivos y validaciones.
-- `figures/`: visualizaciones del análisis.
+## 8. Reproducibilidad
 
-## 9. Perspectiva de investigación
+El proyecto busca documentar los procedimientos de trabajo para facilitar su revisión y reproducción.
 
-El proyecto se inscribe en una línea de investigación crítica sobre la felicidad como problema público, la cultura terapéutica, la medicalización de la vida y las formas contemporáneas de gobierno del bienestar.
+Para reproducir los análisis de BIARE es necesario:
 
-Entre sus referentes teóricos se encuentran los trabajos de Ashley Frawley, William Davies, Eva Illouz, Edgar Cabanas, Barbara Ehrenreich y Michel Foucault.
+1. Obtener los archivos originales y la documentación correspondiente desde INEGI.
+2. Revisar los diccionarios y las estructuras de los archivos.
+3. Realizar localmente la integración de los archivos de cuestionario básico, cuestionario de satisfacción y vivienda, siguiendo la documentación metodológica del proyecto.
+4. Guardar la base integrada localmente con el nombre `biare_personas_integrada_diseno_1124.csv` en `data/processed/`.
+5. Instalar las dependencias indicadas en `requirements.txt` y ejecutar el script de exploración desde el directorio principal del repositorio.
 
-Los indicadores de bienestar subjetivo no se consideran diagnósticos clínicos de salud mental.
+Los microdatos y la base integrada deben permanecer en el entorno local del investigador. No deben incorporarse a los commits ni a las publicaciones del repositorio.
 
-## 10. Reproducibilidad y ética
+## 9. Consideraciones éticas y protección de datos
 
-El proyecto utiliza información estadística pública y no busca identificar a las personas participantes.
+El laboratorio adopta un criterio de minimización de datos. La publicación de resultados se limita a información agregada y documentación metodológica.
 
-Se procura conservar la trazabilidad de las fuentes, distinguir los datos originales de los procesados y documentar las decisiones metodológicas.
+No se publican registros individuales, identificadores personales ni bases integradas a nivel de persona. Tampoco se atribuyen diagnósticos clínicos a partir de indicadores de bienestar autorreportado.
 
-Los resultados deben interpretarse considerando el alcance de la muestra y las limitaciones del diseño estadístico.
+El uso de información estadística debe respetar sus condiciones de acceso, documentación y finalidad.
 
-## 11. Autoría
+## 10. Autoría y contacto académico
 
 **José Eduardo Lazo Vela**
 
-ORCID: https://orcid.org/0009-0003-2110-8520
+Licenciado en Filosofía por la Universidad Nacional Autónoma de México (UNAM), Facultad de Filosofía y Letras.
 
-GitHub: https://github.com/EXIVL
+- **ORCID:** https://orcid.org/0009-0003-2110-8520
+- **GitHub:** https://github.com/EXIVL
+
+Este laboratorio es un proyecto independiente de investigación académica. Sus análisis y posiciones críticas corresponden a su autor y no representan necesariamente la postura institucional de las fuentes consultadas.

@@ -58,14 +58,12 @@ Se encuentra pendiente solicitar al INEGI la correspondencia oficial entre UPM y
 
 La coincidencia del indicador P1 con la cifra oficial constituye una comprobación favorable del procedimiento de ponderación para ese indicador, pero no demuestra por sí sola que todas las estimaciones tengan la misma precisión estadística.
 
-## 7. Criterio de reproducibilidad
+## 7. Criterio de reproducibilidad y protección de datos
 
-Se generó una base integrada independiente para evitar modificar las fuentes primarias.
+La integración se realizó a partir de copias de trabajo de los archivos originales, preservando las fuentes primarias sin modificaciones. El procedimiento permite reconstruir la vinculación de los cuestionarios mediante las claves descritas y documentar las variables utilizadas en el análisis.
 
-Los resultados derivados deben poder rastrearse hasta los microdatos, las variables de ponderación y las claves de integración aquí descritas.
+La base integrada resultante contiene microdatos y se conserva exclusivamente en el entorno local de investigación. No se distribuye en este repositorio ni debe incorporarse a sus commits o publicaciones.
 
-Los archivos originales deben conservarse sin modificaciones y sus descargas deben registrarse en el inventario de fuentes correspondiente.
+Para reproducir el procedimiento es necesario obtener los archivos originales y la documentación correspondiente directamente del INEGI, realizar localmente la integración y conservar un registro de las fuentes y operaciones efectuadas.
 
-Se conservaron los archivos originales y se generó una base integrada independiente para evitar modificar las fuentes primarias.
-
-Los resultados derivados deben poder rastrearse hasta los microdatos y las claves de integración aquí descritas.
+Los resultados publicados en el repositorio se limitan a documentación, código, visualizaciones y datos agregados que no permitan identificar a las personas participantes.

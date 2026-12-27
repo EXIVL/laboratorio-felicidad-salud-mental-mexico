@@ -1,28 +1,27 @@
 # Datos procesados
 
-Esta carpeta contiene los archivos derivados del procesamiento
-de los microdatos del Módulo de Bienestar Autorreportado (BIARE)
-del INEGI, correspondientes a noviembre de 2024.
+Esta carpeta contiene documentación metodológica relacionada con el procesamiento de los microdatos del Módulo de Bienestar Autorreportado (BIARE) del INEGI, correspondientes a noviembre de 2024.
 
 ## Procesamiento realizado
 
-- Integración de las bases de personas y cuestionario.
-- Vinculación con la información de vivienda y diseño muestral.
+El trabajo de integración contempló:
+
+- Vinculación de las bases de personas y cuestionario.
+- Incorporación de información de vivienda y variables de diseño muestral.
 - Normalización de identificadores para realizar los cruces.
 - Revisión de registros duplicados y correspondencia entre bases.
-- Construcción de una base integrada para el análisis descriptivo.
+- Construcción local de una base integrada para el análisis descriptivo.
 
-## Archivos principales
+## Archivos disponibles
 
-- `biare_personas_integrada_diseno_1124.csv`: base integrada definitiva para el análisis, con variables de personas, cuestionario, vivienda y diseño muestral.
-- `METODOLOGIA_INTEGRACION.md`: documentación del procedimiento de integración, las decisiones técnicas y las limitaciones metodológicas.
+- `METODOLOGIA_INTEGRACION.md`: documenta el procedimiento de integración, las decisiones técnicas y las limitaciones metodológicas.
 
-## Consideraciones
+La base integrada y los microdatos originales no se distribuyen en este repositorio. Se conservan exclusivamente en el entorno local de investigación.
 
-Los archivos procesados deben conservar la trazabilidad
-respecto de las bases originales y sus diccionarios.
+## Consideraciones metodológicas y de protección de datos
 
-Los resultados descriptivos no deben confundirse con
-estimaciones de varianza ajustadas al diseño muestral.
-La identificación de los estratos de selección permanece
-pendiente de confirmación documental por parte del INEGI.
+Los procedimientos deben conservar la trazabilidad respecto de las fuentes originales, sus diccionarios y la documentación del INEGI.
+
+Los resultados descriptivos no deben confundirse con estimaciones de varianza ajustadas al diseño muestral. La reproducción de errores estándar e intervalos de confianza requiere disponer de la información completa del diseño.
+
+El repositorio publica documentación, código y resultados agregados, no registros individuales ni bases integradas que contengan microdatos.

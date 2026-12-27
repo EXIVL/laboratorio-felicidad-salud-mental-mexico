@@ -1,65 +1,115 @@
+
 # LABORATORIO DE INVESTIGACIÓN
-# Exploración de microdatos BIARE 2024
-# Proyecto: Felicidad, salud mental y política pública en México
+# Exploración descriptiva de microdatos BIARE 2024
+# Felicidad, salud mental y política pública en México
 
 from pathlib import Path
+import argparse
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
+
 # --------------------------------------------------
-# 1. LOCALIZAR LA BASE DE DATOS
+# 1. CONFIGURACIÓN
 # --------------------------------------------------
 
-nombre_base = "biare_personas_integrada_diseno_1124.csv"
-carpeta = Path(__file__).resolve().parent
+NOMBRE_BASE = "biare_personas_integrada_diseno_1124.csv"
 
-rutas_posibles = [
-    carpeta / nombre_base,
-    carpeta.parent / nombre_base,
-    carpeta.parent / "data" / "processed" / nombre_base,
-    carpeta.parent.parent / "data" / "processed" / nombre_base
-]
+parser = argparse.ArgumentParser(
+    description="Exploración descriptiva de BIARE 2024."
+)
+parser.add_argument(
+    "base",
+    nargs="?",
+    help="Ruta local de la base integrada BIARE."
+)
+args = parser.parse_args()
 
-ruta_base = next((ruta for ruta in rutas_posibles if ruta.exists()), None)
+carpeta_script = Path(__file__).resolve().parent
+carpeta_proyecto = carpeta_script.parent
 
-if ruta_base is None:
-    raise FileNotFoundError(
-        f"No se encontró la base de datos: {nombre_base}"
+if args.base:
+    ruta_base = Path(args.base).expanduser().resolve()
+else:
+    ruta_base = (
+        carpeta_proyecto / "data" / "processed" / NOMBRE_BASE
     )
 
-# --------------------------------------------------
-# 2. LEER Y DESCRIBIR LA BASE
-# --------------------------------------------------
+if not ruta_base.is_file():
+    raise FileNotFoundError(
+        "No se encontró la base integrada.\n"
+        "Indica su ruta al ejecutar el script."
+    )
 
-datos = pd.read_csv(ruta_base)
-
-print("LABORATORIO BIARE 2024")
-print("--------------------------------")
-print("Base cargada correctamente")
-print("Registros:", datos.shape[0])
-print("Variables:", datos.shape[1])
 
 # --------------------------------------------------
-# 3. PREPARAR RESULTADOS
+# 2. CARGA Y VALIDACIÓN
 # --------------------------------------------------
+
+datos = pd.read_csv(
+    ruta_base,
+    encoding="utf-8-sig"
+)
+
+variables_p3 = [f"P3_{i}" for i in range(1, 12)]
+variables_p4 = [f"P4_{i}" for i in range(1, 11)]
+variables_p5 = [f"P5_{i}" for i in range(1, 13)]
 
 variables = (
     ["P1", "P2"]
-    + [f"P3_{i}" for i in range(1, 12)]
-    + [f"P4_{i}" for i in range(1, 11)]
-    + [f"P5_{i}" for i in range(1, 13)]
+    + variables_p3
+    + variables_p4
+    + variables_p5
 )
 
-variables = [v for v in variables if v in datos.columns]
+requeridas = variables + ["FAC_MOD"]
 
-factor = pd.to_numeric(datos["FAC_MOD"], errors="coerce")
+faltantes = [
+    variable for variable in requeridas
+    if variable not in datos.columns
+]
+
+if faltantes:
+    raise ValueError(
+        f"Faltan variables necesarias: {faltantes}"
+    )
+
+factor = pd.to_numeric(
+    datos["FAC_MOD"],
+    errors="coerce"
+)
+
+if factor.isna().any() or (factor <= 0).any():
+    raise ValueError(
+        "FAC_MOD contiene valores faltantes, "
+        "no numéricos o no positivos."
+    )
+
+for variable in variables:
+    datos[variable] = pd.to_numeric(
+        datos[variable],
+        errors="coerce"
+    )
+
+print("LABORATORIO BIARE 2024")
+print("--------------------------------")
+print("Base cargada correctamente.")
+print("Registros:", len(datos))
+print("Variables:", len(datos.columns))
+print("Factor de expansión: FAC_MOD")
+
+
+# --------------------------------------------------
+# 3. ESTADÍSTICAS DESCRIPTIVAS POR VARIABLE
+# --------------------------------------------------
 
 resultados = []
 
 for variable in variables:
-    valores = pd.to_numeric(datos[variable], errors="coerce")
 
-    validos = valores.notna() & factor.notna() & (factor > 0)
+    valores = datos[variable]
+    validos = valores.notna()
 
     media_ponderada = (
         (valores[validos] * factor[validos]).sum()
@@ -70,7 +120,7 @@ for variable in variables:
 
     resultados.append({
         "variable": variable,
-        "registros_validos": int(valores.notna().sum()),
+        "registros_validos": int(validos.sum()),
         "datos_faltantes": int(valores.isna().sum()),
         "media_simple": valores.mean(),
         "media_ponderada_FAC_MOD": media_ponderada
@@ -78,14 +128,77 @@ for variable in variables:
 
 tabla = pd.DataFrame(resultados)
 
+
 # --------------------------------------------------
-# 4. CREAR CARPETA DE RESULTADOS
+# 4. INDICADORES COMPUESTOS
 # --------------------------------------------------
 
-if ruta_base.parent == carpeta:
-    salida = carpeta / "resultados_script"
-else:
-    salida = carpeta.parent / "results" / "exploracion_automatica"
+# Eudaimonía: promedio individual de los once reactivos P3.
+datos["eudaimonia"] = datos[variables_p3].mean(
+    axis=1,
+    skipna=False
+)
+
+# Afectos positivos: promedio individual de P4_1 a P4_5.
+datos["afectos_positivos"] = datos[
+    [f"P4_{i}" for i in range(1, 6)]
+].mean(axis=1, skipna=False)
+
+# Afectos negativos: promedio individual de P4_6 a P4_10.
+datos["afectos_negativos"] = datos[
+    [f"P4_{i}" for i in range(6, 11)]
+].mean(axis=1, skipna=False)
+
+# Balance afectivo: diferencia entre ambos promedios.
+# Escala teórica: de -10 a +10.
+datos["balance_afectivo"] = (
+    datos["afectos_positivos"]
+    - datos["afectos_negativos"]
+)
+
+indicadores = [
+    "eudaimonia",
+    "afectos_positivos",
+    "afectos_negativos",
+    "balance_afectivo"
+]
+
+resultados_compuestos = []
+
+for indicador in indicadores:
+
+    valores = datos[indicador]
+    validos = valores.notna()
+
+    media_ponderada = (
+        (valores[validos] * factor[validos]).sum()
+        / factor[validos].sum()
+        if validos.any()
+        else float("nan")
+    )
+
+    resultados_compuestos.append({
+        "indicador": indicador,
+        "registros_validos": int(validos.sum()),
+        "datos_faltantes": int(valores.isna().sum()),
+        "media_simple": valores.mean(),
+        "media_ponderada_FAC_MOD": media_ponderada
+    })
+
+tabla_compuestos = pd.DataFrame(
+    resultados_compuestos
+)
+
+
+# --------------------------------------------------
+# 5. GUARDAR RESULTADOS AGREGADOS
+# --------------------------------------------------
+
+salida = (
+    carpeta_proyecto
+    / "results"
+    / "exploracion_automatica"
+)
 
 salida.mkdir(parents=True, exist_ok=True)
 
@@ -95,58 +208,172 @@ tabla.to_csv(
     encoding="utf-8-sig"
 )
 
+tabla_compuestos.to_csv(
+    salida / "indicadores_compuestos.csv",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+
 # --------------------------------------------------
-# 5. GENERAR GRÁFICAS
+# 6. CONFIGURACIÓN DE GRÁFICAS
 # --------------------------------------------------
+
+NOTA_METODOLOGICA = (
+    "Fuente: elaboración propia con microdatos BIARE, "
+    "noviembre de 2024. Medias ponderadas mediante FAC_MOD. "
+    "No se presentan errores estándar ni intervalos de confianza."
+)
 
 grupos = {
-    "eudaimonia": [f"P3_{i}" for i in range(1, 11)],
-    "afectos_positivos": [f"P4_{i}" for i in range(1, 6)],
-    "afectos_negativos": [f"P4_{i}" for i in range(6, 11)],
-    "satisfaccion_ambitos": [v for v in variables if v.startswith("P5_")]
+    "eudaimonia": {
+        "variables": variables_p3,
+        "titulo": "BIARE 2024: puntuaciones medias de los reactivos de eudaimonía"
+    },
+    "afectos_positivos": {
+        "variables": [f"P4_{i}" for i in range(1, 6)],
+        "titulo": "BIARE 2024: valoración media de los afectos positivos"
+    },
+    "afectos_negativos": {
+        "variables": [f"P4_{i}" for i in range(6, 11)],
+        "titulo": "BIARE 2024: valoración media de los afectos negativos"
+    },
+    "satisfaccion_ambitos": {
+        "variables": variables_p5,
+        "titulo": "BIARE 2024: satisfacción media por ámbitos de vida"
+    }
 }
 
-for nombre, grupo in grupos.items():
-    datos_grafica = tabla[tabla["variable"].isin(grupo)]
-
-    plt.figure(figsize=(11, 6))
-    plt.bar(
-        datos_grafica["variable"],
-        datos_grafica["media_ponderada_FAC_MOD"]
-    )
-    plt.title(f"Resultados BIARE 2024: {nombre}")
-    plt.ylabel("Media ponderada")
-    plt.xlabel("Variable")
-    plt.xticks(rotation=45)
-    plt.tight_layout()
-    plt.savefig(salida / f"{nombre}.png", dpi=300)
-    plt.close()
-
-# Gráfica de satisfacción con la vida
-
-p1 = datos["P1"].pipe(pd.to_numeric, errors="coerce")
-peso = factor
-
-validos = p1.notna() & peso.notna() & (peso > 0)
-
-plt.figure(figsize=(9, 5))
-plt.hist(
-    p1[validos],
-    bins=11,
-    weights=peso[validos]
-)
-plt.title("Satisfacción con la vida - BIARE 2024")
-plt.xlabel("Respuesta P1")
-plt.ylabel("Frecuencia ponderada")
-plt.tight_layout()
-plt.savefig(salida / "satisfaccion_vida.png", dpi=300)
-plt.close()
 
 # --------------------------------------------------
-# 6. FINALIZAR
+# 7. GRÁFICAS DE MEDIAS PONDERADAS
+# --------------------------------------------------
+
+for nombre, configuracion in grupos.items():
+
+    grupo = configuracion["variables"]
+
+    datos_grafica = (
+        tabla.set_index("variable")
+        .reindex(grupo)
+    )
+
+    fig, ax = plt.subplots(figsize=(11, 6))
+
+    ax.bar(
+        datos_grafica.index,
+        datos_grafica["media_ponderada_FAC_MOD"]
+    )
+
+    ax.set_title(configuracion["titulo"], pad=15)
+    ax.set_ylabel("Media ponderada (escala de 0 a 10)")
+    ax.set_xlabel("Reactivo")
+    ax.set_ylim(0, 10)
+    ax.set_yticks(range(0, 11, 2))
+    ax.tick_params(axis="x", rotation=45)
+
+    ax.grid(axis="y", alpha=0.25)
+    ax.set_axisbelow(True)
+
+    fig.text(
+        0.01, 0.01,
+        NOTA_METODOLOGICA,
+        ha="left",
+        fontsize=8
+    )
+
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+
+    fig.savefig(
+        salida / f"{nombre}.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.close(fig)
+
+
+# --------------------------------------------------
+# 8. DISTRIBUCIÓN DE SATISFACCIÓN CON LA VIDA (P1)
+# --------------------------------------------------
+
+p1 = datos["P1"]
+validos_p1 = p1.notna()
+
+valores_p1 = p1[validos_p1]
+
+if ((valores_p1 < 0) | (valores_p1 > 10)).any():
+    raise ValueError(
+        "P1 contiene respuestas fuera de la escala 0-10."
+    )
+
+if ((valores_p1 % 1) != 0).any():
+    raise ValueError(
+        "P1 contiene valores no enteros. "
+        "Revisa la codificación antes de graficar."
+    )
+
+frecuencias_p1 = (
+    pd.DataFrame({
+        "P1": valores_p1,
+        "FAC_MOD": factor[validos_p1]
+    })
+    .groupby("P1")["FAC_MOD"]
+    .sum()
+    .reindex(range(11), fill_value=0)
+)
+
+# Expresar las frecuencias expandidas en millones.
+frecuencias_millones = frecuencias_p1 / 1_000_000
+
+fig, ax = plt.subplots(figsize=(11, 6))
+
+ax.bar(
+    range(11),
+    frecuencias_millones.values,
+    width=0.8
+)
+
+ax.set_title(
+    "BIARE 2024: distribución de la satisfacción con la vida",
+    pad=15
+)
+ax.set_xlabel("Satisfacción actual con la vida (0-10)")
+ax.set_ylabel("Frecuencia expandida (millones de personas)")
+ax.set_xticks(range(11))
+ax.set_xlim(-0.6, 10.6)
+
+ax.grid(axis="y", alpha=0.25)
+ax.set_axisbelow(True)
+
+fig.text(
+    0.01, 0.01,
+    "Fuente: elaboración propia con microdatos BIARE, "
+    "noviembre de 2024. Frecuencias calculadas como suma de "
+    "FAC_MOD para cada respuesta. No representan el número "
+    "de entrevistas ni incluyen intervalos de confianza.",
+    ha="left",
+    fontsize=8
+)
+
+fig.tight_layout(rect=(0, 0.06, 1, 1))
+
+fig.savefig(
+    salida / "satisfaccion_vida.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close(fig)
+
+
+# --------------------------------------------------
+# 9. FINALIZAR
 # --------------------------------------------------
 
 print("--------------------------------")
 print("Análisis terminado correctamente.")
-print("Resultados guardados en:", salida)
+print("Resultados agregados guardados en:")
+print(salida)
+print("Gráficas generadas: 5")
 print("--------------------------------")
