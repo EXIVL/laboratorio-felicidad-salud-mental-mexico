@@ -24,7 +24,7 @@ La investigación no presupone que la medición del bienestar constituya por sí
 
 ## 3. Fuentes de información
 
-Una de las fuentes principales de trabajo es el módulo de Bienestar Autorreportado (BIARE) del Instituto Nacional de Estadística y Geografía (INEGI), particularmente el levantamiento de noviembre de 2024.
+Una de las fuentes principales de trabajo es el Módulo de Bienestar Autorreportado (BIARE) del Instituto Nacional de Estadística y Geografía (INEGI), particularmente el levantamiento de noviembre de 2024.
 
 La documentación y los datos originales deben obtenerse directamente de la fuente oficial:
 
@@ -47,7 +47,39 @@ Los procedimientos incluyen:
 
 Los resultados publicados en este repositorio son agregados. No se incluyen registros individuales.
 
-## 5. Alcances y limitaciones
+## 5. Visualizaciones
+
+El repositorio contiene dos colecciones de visualizaciones correspondientes a distintas etapas del análisis.
+
+### Visualizaciones del proyecto
+
+Estas gráficas se encuentran en `figures/`.
+
+**Satisfacción con la vida**
+
+![Distribución de la satisfacción con la vida](figures/grafica_satisfaccion.png)
+
+**Satisfacción por ámbitos**
+
+![Satisfacción por ámbitos de vida](figures/grafica_satisfaccion_ambitos.png)
+
+**Eudaimonía**
+
+![Indicadores de eudaimonía](figures/grafica_eudaimonia_completa.png)
+
+**Estados afectivos**
+
+![Estados afectivos positivos y negativos](figures/grafica_afectos_completa.png)
+
+### Visualizaciones del análisis automatizado
+
+El script `scripts/01_exploracion_biare.py` genera una colección adicional en `results/exploracion_automatica/`.
+
+Incluye gráficas de satisfacción con la vida, satisfacción por ámbitos, eudaimonía y estados afectivos positivos y negativos.
+
+La documentación y los archivos agregados correspondientes pueden consultarse en [`results/`](results/).
+
+## 6. Alcances y limitaciones
 
 Los resultados deben interpretarse de acuerdo con las características del levantamiento, su cobertura y la documentación metodológica disponible.
 
@@ -55,14 +87,21 @@ La coincidencia de una estimación puntual con un resultado oficial constituye u
 
 En particular:
 
-- La cobertura del ejercicio no permite extrapolar automáticamente los resultados a toda la población nacional.
+- La cobertura del ejercicio corresponde a 32 áreas urbanas y no permite extrapolar automáticamente los resultados a toda la población nacional.
 - La reproducción de errores estándar e intervalos de confianza requiere información completa sobre el diseño muestral.
 - Los indicadores de bienestar autorreportado no constituyen diagnósticos clínicos ni medidas directas de salud mental.
 - Las asociaciones descriptivas no demuestran relaciones causales.
 
 Estas limitaciones forman parte de la interpretación de los resultados y se documentan en los materiales del proyecto.
 
-## 6. Perspectiva teórica y crítica
+Para ampliar la información:
+
+- [Documentación del análisis inicial BIARE 2024](docs/analisis_inicial_biare_2024.md)
+- [Validación de resultados frente a estimaciones del INEGI](results/VALIDACION_INEGI.md)
+- [Documentación de resultados](results/README.md)
+- [Metodología de integración de archivos](data/processed/METODOLOGIA_INTEGRACION.md)
+
+## 7. Perspectiva teórica y crítica
 
 El laboratorio aborda la felicidad como un problema filosófico, ético, científico y político.
 
@@ -74,7 +113,7 @@ Entre los autores de referencia se encuentran Ashley Frawley, William Davies, Ev
 
 La perspectiva crítica no sustituye el análisis empírico: permite formular preguntas sobre los conceptos, los instrumentos y los usos sociales de sus resultados.
 
-## 7. Estructura del repositorio
+## 8. Estructura del repositorio
 
 ```text
 laboratorio-felicidad-salud-mental-mexico/
@@ -88,7 +127,9 @@ laboratorio-felicidad-salud-mental-mexico/
 │
 ├── figures/            # Visualizaciones del proyecto
 │
-├── results/            # Resultados estadísticos agregados
+├── results/
+│   ├── exploracion_automatica/  # Resultados del script
+│   └── figures/                 # Documentación de visualizaciones
 │
 ├── scripts/            # Código de procesamiento y análisis
 │
@@ -97,7 +138,7 @@ laboratorio-felicidad-salud-mental-mexico/
 └── README.md           # Presentación del laboratorio
 ```
 
-## 8. Reproducibilidad
+## 9. Reproducibilidad
 
 El proyecto busca documentar los procedimientos de trabajo para facilitar su revisión y reproducción.
 
@@ -106,12 +147,21 @@ Para reproducir los análisis de BIARE es necesario:
 1. Obtener los archivos originales y la documentación correspondiente desde INEGI.
 2. Revisar los diccionarios y las estructuras de los archivos.
 3. Realizar localmente la integración de los archivos de cuestionario básico, cuestionario de satisfacción y vivienda, siguiendo la documentación metodológica del proyecto.
-4. Guardar la base integrada localmente con el nombre `biare_personas_integrada_diseno_1124.csv` en `data/processed/`.
-5. Instalar las dependencias indicadas en `requirements.txt` y ejecutar el script de exploración desde el directorio principal del repositorio.
+4. Conservar la base integrada en una ubicación local, sin incorporarla al repositorio.
+5. Instalar las dependencias indicadas en `requirements.txt`.
+6. Ejecutar el script desde el directorio principal del proyecto, proporcionando la ruta local de la base integrada:
+
+```cmd
+py -m pip install -r requirements.txt
+
+py scripts/01_exploracion_biare.py "RUTA_LOCAL_DE_LA_BASE_INTEGRADA.csv"
+```
+
+El script produce resultados agregados y visualizaciones en `results/exploracion_automatica/`.
 
 Los microdatos y la base integrada deben permanecer en el entorno local del investigador. No deben incorporarse a los commits ni a las publicaciones del repositorio.
 
-## 9. Consideraciones éticas y protección de datos
+## 10. Consideraciones éticas y protección de datos
 
 El laboratorio adopta un criterio de minimización de datos. La publicación de resultados se limita a información agregada y documentación metodológica.
 
@@ -119,7 +169,7 @@ No se publican registros individuales, identificadores personales ni bases integ
 
 El uso de información estadística debe respetar sus condiciones de acceso, documentación y finalidad.
 
-## 10. Autoría y contacto académico
+## 11. Autoría y contacto académico
 
 **José Eduardo Lazo Vela**
 
