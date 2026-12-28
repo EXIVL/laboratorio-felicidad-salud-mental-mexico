@@ -1,4 +1,4 @@
-# Guía de lectura comparada del corpus (2001–2025)
+# Guía de lectura comparada del corpus (2001–2026)
 
 ## Para qué sirve esta matriz
 
@@ -26,6 +26,7 @@ Para cada documento, la lectura debe registrar:
 - **2014–2019:** fortalecimiento de la vigilancia de sistemas, prevención del suicidio, guías de intervención y respuestas humanitarias.
 - **2020–2021:** salud mental incorporada a la respuesta y recuperación frente a la COVID-19; atención especial a infancia, adolescencia y costos sociales.
 - **2022–2025:** transformación de entornos y sistemas, derechos y experiencias vividas, medición poblacional, equidad y monitoreo de brechas.
+- **2026:** ampliación de la agenda hacia determinantes sociales de la salud mental juvenil, prevención con argumentos económicos, comparación regional latinoamericana y seguimiento de compromisos institucionales y normativos.
 
 Esta periodización es una hipótesis de trabajo para orientar la lectura, no una conclusión historiográfica. Debe revisarse al incorporar documentos adicionales y analizar los textos completos.
 
@@ -50,7 +51,13 @@ Esta periodización es una hipótesis de trabajo para orientar la lectura, no un
 8. OPS, *A New Agenda for Mental Health in the Americas* (2023).
 9. OCDE, *Measuring Population Mental Health* (2023).
 10. OMS, *Mental Health Atlas 2024* y *World Mental Health Today: Latest Data* (publicados en 2025).
+11. ONU, *World Youth Report: Youth Mental Health and Well-being* (2026).
+12. OCDE, *Child, Adolescent and Youth Mental Health in the 21st Century* (2026).
+13. OCDE, *The Economic Case for Preventing Mental Ill Health* (2026).
+14. OCDE/BID/Banco Mundial, *Health at a Glance: Latin America and the Caribbean 2026*.
+15. OMS, informe EB160/9 sobre implementación de resoluciones y decisiones en salud mental (20 de noviembre de 2026).
+16. OMS/ACNUDH, *Mental health, human rights and legislation: guidance and practice* (ficha publicada el 18 de diciembre de 2026; revisar metadatos editoriales).
 
 ## Estado
 
-Matriz preliminar creada el 27 de diciembre de 2026. Las categorías y periodizaciones son revisables. El análisis sustantivo debe basarse en la lectura de los documentos completos y sus anexos metodológicos.
+Matriz preliminar creada el 27 de diciembre de 2026 y ampliada con documentos de 2026. Las categorías y periodizaciones son revisables. El análisis sustantivo debe basarse en la lectura de los documentos completos y sus anexos metodológicos.
