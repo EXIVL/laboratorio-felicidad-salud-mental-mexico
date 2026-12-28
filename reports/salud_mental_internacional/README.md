@@ -1,10 +1,10 @@
-# Corpus documental internacional sobre salud mental (2001–2025)
+# Corpus documental internacional sobre salud mental (2001–2026)
 
 ## Propósito
 
 Esta colección reúne informes, atlas, evaluaciones y documentos estratégicos de organismos internacionales relacionados con la salud mental. Se integra al *Laboratorio de investigación sobre felicidad y salud mental en México* como una línea documental independiente de los análisis BIARE y del *World Happiness Report*.
 
-El punto de partida es 2001, año de publicación de *The World Health Report 2001: Mental Health – New Understanding, New Hope* y del primer *Mental Health Atlas* de la OMS. El corte de esta primera versión llega a 2025, último año de publicación identificado en esta revisión documental.
+El punto de partida es 2001, año de publicación de *The World Health Report 2001: Mental Health – New Understanding, New Hope* y del primer *Mental Health Atlas* de la OMS. La revisión se amplió hasta 2026. El catálogo sigue siendo selectivo y se actualiza conforme se verifican nuevas publicaciones oficiales.
 
 ## Alcance de esta primera versión
 
@@ -52,7 +52,7 @@ El corpus permitirá construir comparaciones históricas sobre:
 ## Estado
 
 **Versión inicial del catálogo:** 27 de diciembre de 2026.  
-**Periodo cubierto:** 2001–2025.  
+**Periodo cubierto:** 2001–2026.  
 **Naturaleza:** inventario bibliográfico documental en desarrollo; no constituye una revisión sistemática ni una colección exhaustiva.
 
 
@@ -64,11 +64,15 @@ Se añadieron herramientas de trabajo para pasar del inventario bibliográfico a
 - [Guía de lectura comparada](guia_lectura_comparada.md): dimensiones para extraer y comparar información de cada informe.
 - [Registro preliminar de derechos y acceso](registro_derechos_y_acceso.csv): identifica dónde existe descarga oficial y qué documentos tienen condiciones de redistribución verificadas o pendientes.
 
-El catálogo se amplió a 29 registros. Se incorporaron, entre otros, la guía mhGAP de 2010, el informe de la OMS sobre prevención del suicidio de 2014, la guía mhGAP para emergencias humanitarias de 2015 y el informe regional de OPS de 2023.
+El catálogo se amplió a 35 registros. Se incorporaron, entre otros, la guía mhGAP de 2010, el informe de la OMS sobre prevención del suicidio de 2014, la guía mhGAP para emergencias humanitarias de 2015 y el informe regional de OPS de 2023.
 
 ### Política de archivos PDF
 
 En esta etapa los PDF permanecen en los repositorios oficiales. La posibilidad de descargar un documento no equivale a permiso para republicarlo en GitHub. Solo se incorporarán copias locales cuando la licencia del ejemplar concreto permita redistribución y se pueda conservar la atribución, el aviso de licencia y, cuando corresponda, la misma licencia o una compatible. Los documentos con derechos no verificados se consultan mediante su enlace oficial.
+
+### Actualización 2026
+
+Se incorporaron seis documentos publicados o difundidos en 2026: el *World Youth Report* de ONU sobre salud mental juvenil; dos informes de OCDE sobre salud mental juvenil y prevención; el informe regional *Health at a Glance: Latin America and the Caribbean 2026* (OCDE/BID/Banco Mundial); el informe EB160/9 de la OMS sobre implementación de resoluciones; y la guía OMS/ACNUDH sobre derechos humanos y legislación. Los documentos se mantienen enlazados a sus fichas oficiales. No se descargan ni republican automáticamente: cada archivo requiere una comprobación individual de derechos.
 
 ### Precisión cronológica
 
