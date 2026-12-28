@@ -179,3 +179,16 @@ Licenciado en Filosofía por la Universidad Nacional Autónoma de México (UNAM)
 - **GitHub:** https://github.com/EXIVL
 
 Este laboratorio es un proyecto independiente de investigación académica. Sus análisis y posiciones críticas corresponden a su autor y no representan necesariamente la postura institucional de las fuentes consultadas.
+
+## 12. Seguimiento histórico del World Happiness Report
+
+El laboratorio incorpora una línea de seguimiento de la posición de México en el *World Happiness Report* (WHR). La base histórica reúne los registros por país y año de evaluación de la serie derivada de la Figura 2.1 del WHR 2026. Permite examinar conjuntamente la posición ordinal y la puntuación media de evaluación de vida, sin confundirlas.
+
+- [Base histórica mundial WHR 2011–2025](data/whr/ranking_mundial_2011_2025.csv)
+- [Serie histórica de México](results/whr/mexico_serie_historica.csv)
+- [Metodología y criterios de comparabilidad](docs/metodologia_whr.md)
+- [Script de integración y visualización](scripts/02_integracion_whr.py)
+
+La edición del informe y el año de evaluación se conservan en variables distintas. Las posiciones son relativas al número de países incluidos en cada edición. La serie disponible corresponde a la versión retrospectiva del WHR 2026; no sustituye el archivo de cada edición original ni permite por sí sola estudiar todas las revisiones históricas. Los archivos originales y la información ampliada de Gallup no se redistribuyen en este repositorio.
+
+Para reproducir el análisis, ejecutar `py scripts/02_integracion_whr.py` desde la raíz del proyecto. Para descargar la versión más reciente de la tabla derivada, ejecutar `py scripts/02_integracion_whr.py --actualizar-fuente`.
