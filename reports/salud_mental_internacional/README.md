@@ -64,7 +64,7 @@ Se añadieron herramientas de trabajo para pasar del inventario bibliográfico a
 - [Guía de lectura comparada](guia_lectura_comparada.md): dimensiones para extraer y comparar información de cada informe.
 - [Registro preliminar de derechos y acceso](registro_derechos_y_acceso.csv): identifica dónde existe descarga oficial y qué documentos tienen condiciones de redistribución verificadas o pendientes.
 
-El catálogo se amplió a 35 registros. Se incorporaron, entre otros, la guía mhGAP de 2010, el informe de la OMS sobre prevención del suicidio de 2014, la guía mhGAP para emergencias humanitarias de 2015 y el informe regional de OPS de 2023.
+El catálogo se amplió a 36 registros. Se incorporaron, entre otros, la guía mhGAP de 2010, el informe de la OMS sobre prevención del suicidio de 2014, la guía mhGAP para emergencias humanitarias de 2015 y el informe regional de OPS de 2023.
 
 ### Política de archivos PDF
 
@@ -72,7 +72,7 @@ En esta etapa los PDF permanecen en los repositorios oficiales. La posibilidad d
 
 ### Actualización 2026
 
-Se incorporaron seis documentos publicados o difundidos en 2026: el *World Youth Report* de ONU sobre salud mental juvenil; dos informes de OCDE sobre salud mental juvenil y prevención; el informe regional *Health at a Glance: Latin America and the Caribbean 2026* (OCDE/BID/Banco Mundial); el informe EB160/9 de la OMS sobre implementación de resoluciones; y la guía OMS/ACNUDH sobre derechos humanos y legislación. Los documentos se mantienen enlazados a sus fichas oficiales. No se descargan ni republican automáticamente: cada archivo requiere una comprobación individual de derechos.
+Se incorporaron cinco documentos publicados en 2026: el *World Youth Report* de ONU sobre salud mental juvenil; dos informes de OCDE sobre salud mental juvenil y prevención; el informe regional *Health at a Glance: Latin America and the Caribbean 2026* (OCDE/BID/Banco Mundial); el informe EB160/9 de la OMS sobre implementación de resoluciones; y la guía OMS para cuidadores de adolescentes. La guía OMS/ACNUDH sobre derechos humanos y legislación se registra con año bibliográfico 2023, aunque la página institucional la destacó nuevamente en diciembre de 2026. Los documentos se mantienen enlazados a sus fichas oficiales. No se descargan ni republican automáticamente: cada archivo requiere una comprobación individual de derechos.
 
 ### Precisión cronológica
 
