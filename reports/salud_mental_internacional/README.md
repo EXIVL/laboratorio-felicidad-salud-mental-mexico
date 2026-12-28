@@ -34,7 +34,7 @@ Se incluyen informes mundiales y regionales, atlas, documentos técnicos, planes
 
 ## Derechos de autor y conservación
 
-Esta primera versión **no redistribuye copias locales de los PDF**. Los documentos se consultan desde sus repositorios oficiales y su descarga, reproducción, adaptación o redistribución debe ajustarse a la licencia y a las condiciones específicas de cada publicación. Las licencias pueden variar incluso entre documentos de una misma institución. La atribución de una licencia a un organismo no debe interpretarse como licencia general para todo su catálogo.
+Esta primera versión del catálogo no redistribuye copias locales de todos los PDF. Se habilitó una primera selección acotada de cuatro publicaciones OMS con licencia CC BY-NC-SA 3.0 IGO verificada; el script de descarga permite incorporarlas desde las fuentes oficiales. Los documentos se consultan desde sus repositorios oficiales y su descarga, reproducción, adaptación o redistribución debe ajustarse a la licencia y a las condiciones específicas de cada publicación. Las licencias pueden variar incluso entre documentos de una misma institución. La atribución de una licencia a un organismo no debe interpretarse como licencia general para todo su catálogo.
 
 ## Líneas de análisis posteriores
 
@@ -62,7 +62,7 @@ Se añadieron herramientas de trabajo para pasar del inventario bibliográfico a
 
 - [Matriz analítica preliminar 2001–2026](matriz_analitica_preliminar_2001_2026.csv): periodización de trabajo, documentos de referencia, ejes, preguntas y límites de interpretación.
 - [Guía de lectura comparada](guia_lectura_comparada.md): dimensiones para extraer y comparar información de cada informe.
-- [Registro preliminar de derechos y acceso](registro_derechos_y_acceso.csv): identifica dónde existe descarga oficial y qué documentos tienen condiciones de redistribución verificadas o pendientes.
+- [Registro preliminar de derechos y acceso](registro_derechos_y_acceso.csv): identifica dónde existe descarga oficial y qué documentos tienen condiciones de redistribución verificadas o pendientes.\n- [Script de descarga de PDF OMS con licencia abierta](descargar_pdfs_oms_abiertos.py): recupera cuatro publicaciones con licencia CC BY-NC-SA 3.0 IGO verificada, comprueba que cada respuesta sea un PDF y genera un manifiesto SHA-256.\n- [Carpeta de PDF autorizados](pdf_licencia_abierta/README.md): explica atribución, condiciones de reutilización y alcance de las copias locales.
 
 El catálogo se amplió a 36 registros. Se incorporaron, entre otros, la guía mhGAP de 2010, el informe de la OMS sobre prevención del suicidio de 2014, la guía mhGAP para emergencias humanitarias de 2015 y el informe regional de OPS de 2023.
 
