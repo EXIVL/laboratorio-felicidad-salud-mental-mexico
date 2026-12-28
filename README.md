@@ -192,3 +192,11 @@ El laboratorio incorpora una línea de seguimiento de la posición de México en
 La edición del informe y el año de evaluación se conservan en variables distintas. Las posiciones son relativas al número de países incluidos en cada edición. La serie disponible corresponde a la versión retrospectiva del WHR 2026; no sustituye el archivo de cada edición original ni permite por sí sola estudiar todas las revisiones históricas. Los archivos originales y la información ampliada de Gallup no se redistribuyen en este repositorio.
 
 Para reproducir el análisis, ejecutar `py scripts/02_integracion_whr.py` desde la raíz del proyecto. Para descargar la versión más reciente de la tabla derivada, ejecutar `py scripts/02_integracion_whr.py --actualizar-fuente`.
+
+
+## 13. Corpus documental internacional sobre salud mental (2001–2025)
+
+El laboratorio incorpora un catálogo bibliográfico inicial de informes, atlas, documentos técnicos y estrategias de organismos internacionales —OMS, OPS, ONU, UNICEF, OCDE y Banco Mundial— para estudiar históricamente los marcos institucionales de salud mental. El catálogo contiene metadatos y enlaces a fuentes oficiales; no redistribuye copias de los PDF. Es una selección inicial en desarrollo, no un inventario exhaustivo.
+
+- [Presentación y criterios del corpus](reports/salud_mental_internacional/README.md)
+- [Catálogo bibliográfico CSV (2001–2025)](reports/salud_mental_internacional/catalogo_informes_salud_mental_2001_2025.csv)
