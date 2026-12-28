@@ -1,0 +1,11 @@
+document_id,document_title,official_record,download_available,redistribution_status,repository_action,verification_note
+SMI001,The World Health Report 2001: Mental Health – New Understanding New Hope,https://iris.who.int/bitstream/handle/10665/42390/WHR_2001.pdf,Yes,Copyright page must be checked,Link only,Do not assume open licence from hosting on WHO IRIS.
+SMI002,Atlas of mental health resources in the world 2001,https://iris.who.int/handle/10665/66910,Official record,Not yet verified,Link only,Confirm copyright page before adding a local copy.
+SMI004,Mental Health Atlas 2005,https://iris.who.int/handle/10665/43230,Official record,Not yet verified,Link only,Confirm copyright page before adding a local copy.
+SMI007,Mental Health Atlas 2011,https://www.who.int/publications/i/item/9799241564359,Yes,CC BY-NC-SA 3.0 IGO,Eligible for non-commercial redistribution with attribution and same/similar licence,Check current rights statement on source record.
+SMI009,Mental Health Atlas 2014,https://www.who.int/publications-detail-redirect/mental-health-atlas-2014,Yes,Copyright page must be checked,Link only,Do not infer licence from later Atlas editions.
+SMI011,Mental Health Atlas 2017,https://www.who.int/publications-detail-redirect/mental-health-atlas-2017,Yes,Copyright page must be checked,Link only,The 2017 edition publication record is dated 2018.
+SMI014,Mental Health Atlas 2020,https://www.who.int/publications/i/item/9789240036703,Yes,CC BY-NC-SA 3.0 IGO,Eligible for non-commercial redistribution with attribution and same/similar licence,WHO digital publication page states licence.
+SMI016,The State of the World's Children 2021: On My Mind,https://www.unicef.org/reports/state-worlds-children-2021,Yes,Not verified here,Link only,Check copyright and terms on report PDF before mirroring.
+SMI018,World Mental Health Report: Transforming Mental Health for All,https://www.who.int/publications/i/item/9789240049338,Yes,Check publication rights statement,Link only pending verification,Do not infer licence from Atlas.
+SMI024,Mental Health Atlas 2024,https://www.who.int/publications/i/item/9789240114487,Yes,CC BY-NC-SA 3.0 IGO,Eligible for non-commercial redistribution with attribution and same/similar licence,WHO digital publication page states licence.
