@@ -194,12 +194,12 @@ La edición del informe y el año de evaluación se conservan en variables disti
 Para reproducir el análisis, ejecutar `py scripts/02_integracion_whr.py` desde la raíz del proyecto. Para descargar la versión más reciente de la tabla derivada, ejecutar `py scripts/02_integracion_whr.py --actualizar-fuente`.
 
 
-## 13. Corpus documental internacional sobre salud mental (2001–2025)
+## 13. Corpus documental internacional sobre salud mental (2001–2026)
 
 El laboratorio incorpora un catálogo bibliográfico inicial de informes, atlas, documentos técnicos y estrategias de organismos internacionales —OMS, OPS, ONU, UNICEF, OCDE y Banco Mundial— para estudiar históricamente los marcos institucionales de salud mental. El catálogo contiene metadatos y enlaces a fuentes oficiales; no redistribuye copias de los PDF. Es una selección inicial en desarrollo, no un inventario exhaustivo.
 
 - [Presentación y criterios del corpus](reports/salud_mental_internacional/README.md)
-- [Catálogo bibliográfico CSV (2001–2025)](reports/salud_mental_internacional/catalogo_informes_salud_mental_2001_2025.csv)
+- [Catálogo bibliográfico CSV (2001–2026)](reports/salud_mental_internacional/catalogo_informes_salud_mental_2001_2025.csv)
 
 ### Herramientas de análisis documental
 
