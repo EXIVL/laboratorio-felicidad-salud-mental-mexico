@@ -10,7 +10,7 @@ licencia no se haya verificado ni elimina archivos existentes.
 """
 from pathlib import Path
 from urllib.request import Request, urlopen
-from hashlib import sha256
+from hashlib import sha256, md5
 import csv
 import time
 
@@ -24,7 +24,9 @@ DOCUMENTS = [
         "year": 2011,
         "title": "Mental Health Atlas 2011",
         "filename": "OMS_Mental_Health_Atlas_2011_eng.pdf",
-        "url": "https://apps.who.int/iris/bitstream/handle/10665/44697/9799241564359_eng.pdf?sequence=1",
+        "url": "https://iris.who.int/server/api/core/bitstreams/36661150-6887-4044-9887-d35784f74d0a/content",
+        "expected_bytes": 7115413,
+        "expected_md5": "ebc944b4bcc86c630a91bdd295fb4673",
         "license": "CC BY-NC-SA 3.0 IGO",
         "citation": "World Health Organization. Mental health atlas 2011. Geneva: WHO; 2011.",
     },
@@ -33,7 +35,7 @@ DOCUMENTS = [
         "year": 2021,
         "title": "Mental Health Atlas 2020",
         "filename": "OMS_Mental_Health_Atlas_2020_eng.pdf",
-        "url": "https://iris.who.int/bitstream/handle/10665/345946/9789240036703-eng.pdf?sequence=1",
+        "url": "https://iris.who.int/server/api/core/bitstreams/912699ec-18d0-4b78-be50-366c2f8ec616/content",
         "license": "CC BY-NC-SA 3.0 IGO",
         "citation": "World Health Organization. Mental health atlas 2020. Geneva: WHO; 2021.",
     },
@@ -42,7 +44,7 @@ DOCUMENTS = [
         "year": 2025,
         "title": "Mental Health Atlas 2024",
         "filename": "OMS_Mental_Health_Atlas_2024_eng.pdf",
-        "url": "https://iris.who.int/bitstream/handle/10665/382452/9789240114487-eng.pdf?sequence=1",
+        "url": "https://iris.who.int/server/api/core/bitstreams/5897b3c7-2848-47a7-ba22-0a7902342a81/content",
         "license": "CC BY-NC-SA 3.0 IGO",
         "citation": "World Health Organization. Mental health atlas 2024. Geneva: WHO; 2025.",
     },
@@ -51,7 +53,7 @@ DOCUMENTS = [
         "year": 2025,
         "title": "World mental health today: latest data",
         "filename": "OMS_World_Mental_Health_Today_2025_eng.pdf",
-        "url": "https://iris.who.int/bitstream/handle/10665/382343/9789240113817-eng.pdf?sequence=1",
+        "url": "https://iris.who.int/server/api/core/bitstreams/31714489-1345-4439-8b37-6cbdc52e15ca/content",
         "license": "CC BY-NC-SA 3.0 IGO",
         "citation": "World Health Organization. World mental health today: latest data. Geneva: WHO; 2025.",
     },
@@ -66,14 +68,18 @@ def download(doc):
             return doc, path, sha256(data).hexdigest(), len(data)
         raise RuntimeError(f"El archivo existente no parece PDF: {path}")
 
-    request = Request(doc["url"], headers={"User-Agent": "AcademicResearchCorpus/1.0"})
+    request = Request(doc["url"], headers={"User-Agent": "AcademicResearchCorpus/1.0", "Accept": "application/pdf"})
     with urlopen(request, timeout=90) as response:
         data = response.read()
         content_type = response.headers.get("Content-Type", "")
-    if not data.startswith(b"%PDF-"):
+    if not data.startswith(b"%PDF-") or "application/pdf" not in content_type.lower():
         raise RuntimeError(
             f"Respuesta no PDF para {doc['id']} ({content_type}); no se guardó."
         )
+    if doc.get("expected_bytes") and len(data) != doc["expected_bytes"]:
+        raise RuntimeError(f"Tamaño inesperado para {doc['id']}: {len(data)} bytes.")
+    if doc.get("expected_md5") and md5(data).hexdigest() != doc["expected_md5"]:
+        raise RuntimeError(f"MD5 no coincide con el registro oficial para {doc['id']}.")
     path.write_bytes(data)
     digest = sha256(data).hexdigest()
     print(f"DESCARGADO: {path.name} ({len(data):,} bytes)")
