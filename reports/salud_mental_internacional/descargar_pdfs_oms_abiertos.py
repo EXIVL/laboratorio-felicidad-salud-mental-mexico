@@ -20,17 +20,6 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 DOCUMENTS = [
     {
-        "id": "SMI007",
-        "year": 2011,
-        "title": "Mental Health Atlas 2011",
-        "filename": "OMS_Mental_Health_Atlas_2011_eng.pdf",
-        "url": "https://iris.who.int/server/api/core/bitstreams/36661150-6887-4044-9887-d35784f74d0a/content",
-        "expected_bytes": 7115413,
-        "expected_md5": "ebc944b4bcc86c630a91bdd295fb4673",
-        "license": "CC BY-NC-SA 3.0 IGO",
-        "citation": "World Health Organization. Mental health atlas 2011. Geneva: WHO; 2011.",
-    },
-    {
         "id": "SMI014",
         "year": 2021,
         "title": "Mental Health Atlas 2020",

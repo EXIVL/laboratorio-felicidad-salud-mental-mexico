@@ -4,9 +4,8 @@ Esta carpeta contiene copias locales de publicaciones de la Organización Mundia
 
 ## Alcance
 
-El script `../descargar_pdfs_oms_abiertos.py` descarga únicamente cuatro publicaciones con licencia comprobada:
+El script `../descargar_pdfs_oms_abiertos.py` descarga únicamente tres publicaciones con licencia comprobada:
 
-- *Mental Health Atlas 2011* (2011).
 - *Mental Health Atlas 2020* (publicado en 2021).
 - *Mental Health Atlas 2024* (publicado en 2025).
 - *World mental health today: latest data* (2025).
@@ -15,13 +14,23 @@ No se incluyen aquí documentos de los que solo se haya comprobado que existe un
 
 ## Condiciones de uso
 
-Las cuatro obras se identifican con la licencia **Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO)**. Se comparten para fines no comerciales, con atribución correcta y bajo la misma licencia o una equivalente. No se utiliza el logotipo de la OMS ni se sugiere respaldo institucional.
+Las tres obras se identifican con la licencia **Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO)**. Se comparten para fines no comerciales, con atribución correcta y bajo la misma licencia o una equivalente. No se utiliza el logotipo de la OMS ni se sugiere respaldo institucional.
 
 La licencia de la obra no necesariamente cubre elementos acreditados a terceros dentro del documento. Quien reutilice tablas, fotografías, figuras u otros materiales identificados como de terceros debe comprobar sus condiciones por separado.
 
 ## Integridad
 
-Después de ejecutar el script de descarga se genera `manifest_sha256.csv`, con tamaño y huella SHA-256 de cada PDF efectivamente descargado. La huella permite comprobar que una copia no cambió; no sustituye la comprobación de derechos.
+El archivo `manifest_sha256.csv` registra el tamaño y la huella SHA-256 de cada PDF incluido en esta carpeta. La huella permite comprobar que una copia no cambió; no sustituye la comprobación de derechos.
+
+## Documento excluido provisionalmente
+
+*Mental Health Atlas 2011* (SMI007) no se incluye en esta colección mientras se aclara una discrepancia documental: la ficha editorial de la OMS identifica la licencia CC BY-NC-SA 3.0 IGO, mientras que el aviso impreso en el PDF original conserva la fórmula «All rights reserved» y solicita autorización para reproducirlo.
+
+Por prudencia, el PDF no se redistribuye desde este repositorio ni forma parte del manifiesto de integridad. El documento permanece identificado en el catálogo general mediante su enlace oficial:
+
+https://www.who.int/publications/i/item/9799241564359
+
+Esta exclusión provisional no constituye una afirmación de que la ficha editorial carezca de validez; documenta la necesidad de aclarar la discrepancia entre las fuentes oficiales.
 
 ## Fuentes de licencia
 
