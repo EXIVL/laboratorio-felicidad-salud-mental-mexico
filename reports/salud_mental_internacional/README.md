@@ -54,3 +54,22 @@ El corpus permitirá construir comparaciones históricas sobre:
 **Versión inicial del catálogo:** 27 de diciembre de 2026.  
 **Periodo cubierto:** 2001–2025.  
 **Naturaleza:** inventario bibliográfico documental en desarrollo; no constituye una revisión sistemática ni una colección exhaustiva.
+
+
+## Segunda etapa: lectura comparada y control documental
+
+Se añadieron herramientas de trabajo para pasar del inventario bibliográfico a la lectura histórica:
+
+- [Matriz analítica preliminar 2001–2025](matriz_analitica_preliminar_2001_2025.csv): periodización de trabajo, documentos de referencia, ejes, preguntas y límites de interpretación.
+- [Guía de lectura comparada](guia_lectura_comparada.md): dimensiones para extraer y comparar información de cada informe.
+- [Registro preliminar de derechos y acceso](registro_derechos_y_acceso.csv): identifica dónde existe descarga oficial y qué documentos tienen condiciones de redistribución verificadas o pendientes.
+
+El catálogo se amplió a 29 registros. Se incorporaron, entre otros, la guía mhGAP de 2010, el informe de la OMS sobre prevención del suicidio de 2014, la guía mhGAP para emergencias humanitarias de 2015 y el informe regional de OPS de 2023.
+
+### Política de archivos PDF
+
+En esta etapa los PDF permanecen en los repositorios oficiales. La posibilidad de descargar un documento no equivale a permiso para republicarlo en GitHub. Solo se incorporarán copias locales cuando la licencia del ejemplar concreto permita redistribución y se pueda conservar la atribución, el aviso de licencia y, cuando corresponda, la misma licencia o una compatible. Los documentos con derechos no verificados se consultan mediante su enlace oficial.
+
+### Precisión cronológica
+
+El año de edición puede diferir del año de publicación. Por ejemplo, *Mental Health Atlas 2017* se publicó en 2018 y *Mental Health Atlas 2024* se publicó el 2 de septiembre de 2025. La matriz distingue estos casos y no interpreta los años de las ediciones como años de observación de todos sus datos.
