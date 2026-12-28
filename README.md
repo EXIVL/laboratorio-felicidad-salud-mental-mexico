@@ -199,10 +199,10 @@ Para reproducir el análisis, ejecutar `py scripts/02_integracion_whr.py` desde 
 El laboratorio incorpora un catálogo bibliográfico inicial de informes, atlas, documentos técnicos y estrategias de organismos internacionales —OMS, OPS, ONU, UNICEF, OCDE y Banco Mundial— para estudiar históricamente los marcos institucionales de salud mental. El catálogo contiene metadatos y enlaces a fuentes oficiales; no redistribuye copias de los PDF. Es una selección inicial en desarrollo, no un inventario exhaustivo.
 
 - [Presentación y criterios del corpus](reports/salud_mental_internacional/README.md)
-- [Catálogo bibliográfico CSV (2001–2026)](reports/salud_mental_internacional/catalogo_informes_salud_mental_2001_2025.csv)
+- [Catálogo bibliográfico CSV (2001–2026)](reports/salud_mental_internacional/catalogo_informes_salud_mental_2001_2026.csv)
 
 ### Herramientas de análisis documental
 
-- [Matriz analítica histórica 2001–2025](reports/salud_mental_internacional/matriz_analitica_preliminar_2001_2025.csv)
+- [Matriz analítica histórica 2001–2026](reports/salud_mental_internacional/matriz_analitica_preliminar_2001_2026.csv)
 - [Guía de lectura comparada](reports/salud_mental_internacional/guia_lectura_comparada.md)
 - [Registro de derechos y acceso](reports/salud_mental_internacional/registro_derechos_y_acceso.csv)
