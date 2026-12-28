@@ -21,7 +21,7 @@ Se incluyen informes mundiales y regionales, atlas, documentos técnicos, planes
 
 ## Archivos
 
-- [Catálogo bibliográfico en CSV](catalogo_informes_salud_mental_2001_2025.csv): metadatos, institución, año, tipo documental, alcance, idioma, enlace oficial y observaciones.
+- [Catálogo bibliográfico en CSV](catalogo_informes_salud_mental_2001_2026.csv): metadatos, institución, año, tipo documental, alcance, idioma, enlace oficial y observaciones.
 - [Índice de la serie Mental Health Atlas de la OMS](https://www.who.int/teams/mental-health-and-substance-use/data-research/mental-health-atlas).
 
 ## Criterios documentales
@@ -60,7 +60,7 @@ El corpus permitirá construir comparaciones históricas sobre:
 
 Se añadieron herramientas de trabajo para pasar del inventario bibliográfico a la lectura histórica:
 
-- [Matriz analítica preliminar 2001–2025](matriz_analitica_preliminar_2001_2025.csv): periodización de trabajo, documentos de referencia, ejes, preguntas y límites de interpretación.
+- [Matriz analítica preliminar 2001–2026](matriz_analitica_preliminar_2001_2026.csv): periodización de trabajo, documentos de referencia, ejes, preguntas y límites de interpretación.
 - [Guía de lectura comparada](guia_lectura_comparada.md): dimensiones para extraer y comparar información de cada informe.
 - [Registro preliminar de derechos y acceso](registro_derechos_y_acceso.csv): identifica dónde existe descarga oficial y qué documentos tienen condiciones de redistribución verificadas o pendientes.
 
