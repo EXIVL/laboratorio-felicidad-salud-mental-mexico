@@ -76,15 +76,26 @@ def main():
     mexico.to_csv(MEXICO_CSV, index=False, encoding="utf-8-sig", float_format="%.3f")
 
     # Ranking: un número menor representa una mejor posición.
-    fig, ax = plt.subplots(figsize=(11, 6))
-    ax.plot(mexico["report_year"], mexico["rank"], marker="o", linewidth=2)
-    ax.invert_yaxis()
-    ax.set_title("México en el ranking del World Happiness Report")
-    ax.set_xlabel("Edición del informe")
+    fig, ax = plt.subplots(figsize=(12, 7))
+    ax.plot(mexico["report_year"], mexico["rank"], marker="o", linewidth=2.2, markersize=6, label="México")
+    ax.set_ylim(50, 1)
+    ax.set_title("México en el ranking mundial de felicidad (2012-2026)", fontsize=14, pad=16)
+    ax.set_xlabel("Edición del World Happiness Report")
     ax.set_ylabel("Posición mundial (1 = mejor posición)")
     ax.set_xticks(mexico["report_year"].astype(int))
     ax.tick_params(axis="x", rotation=45)
     ax.grid(True, alpha=0.3)
+
+    puntos = [
+        (mexico.iloc[0], "2012: inicio", (0, 12)),
+        (mexico.loc[mexico["rank"].idxmax()], "2022: puesto 46", (0, -18)),
+        (mexico.loc[mexico["rank"].idxmin()], "2025: puesto 10", (0, -18)),
+        (mexico.iloc[-1], "2026: puesto 12", (0, 12)),
+    ]
+    for fila, etiqueta, desplazamiento in puntos:
+        ax.annotate(etiqueta, (fila["report_year"], fila["rank"]), xytext=desplazamiento, textcoords="offset points", ha="center", fontsize=8)
+
+    ax.text(0.01, 0.02, "La posición es relativa: el número de países participantes varía entre ediciones.", transform=ax.transAxes, fontsize=8)
     fig.tight_layout()
     fig.savefig(RANK_FIG, dpi=200)
     plt.close(fig)
