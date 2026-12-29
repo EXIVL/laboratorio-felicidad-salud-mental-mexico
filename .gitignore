@@ -275,3 +275,4 @@ biare_viv_*.csv
 /scripts/01_exploracion_biare_respaldo_pre_contador.py
 /scripts/01_exploracion_biare_respaldo_pre_nota_metodologica.py
 /scripts/01_exploracion_biare_respaldo_pre_polaridad.py
+/backups/

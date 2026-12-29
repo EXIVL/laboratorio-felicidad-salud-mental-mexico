@@ -50,10 +50,22 @@ def main():
     data["report_year"] = pd.to_numeric(data["report_year"], errors="coerce")
     data["rank"] = pd.to_numeric(data["rank"], errors="coerce")
     data["life_evaluation"] = pd.to_numeric(data["life_evaluation"], errors="coerce")
+    for column in ("lower_95", "upper_95"):
+        if column in data.columns:
+            data[column] = pd.to_numeric(data[column], errors="coerce")
 
     mexico = data.loc[data["country"].str.casefold().eq("mexico")].copy()
     if mexico.empty:
         raise ValueError("La fuente no contiene observaciones para Mexico.")
+
+    if {"lower_95", "upper_95"}.issubset(mexico.columns):
+        has_lower = mexico["lower_95"].notna()
+        has_upper = mexico["upper_95"].notna()
+        if not has_lower.equals(has_upper):
+            raise ValueError("Hay intervalos de confianza incompletos para México.")
+        available = has_lower & has_upper
+        if (mexico.loc[available, "lower_95"] > mexico.loc[available, "upper_95"]).any():
+            raise ValueError("Hay intervalos de confianza con límites invertidos para México.")
 
     mexico = mexico.sort_values(["report_year", "year"]).reset_index(drop=True)
     if mexico["report_year"].duplicated().any():
@@ -77,16 +89,27 @@ def main():
     fig.savefig(RANK_FIG, dpi=200)
     plt.close(fig)
 
-    # Puntuación de evaluación de vida (escala 0–10).
+    # Puntuación de evaluación de vida e intervalos de confianza (escala 0-10).
     fig, ax = plt.subplots(figsize=(11, 6))
-    ax.plot(mexico["report_year"], mexico["life_evaluation"], marker="o", linewidth=2)
-    ax.set_title("Evaluación de vida de México — World Happiness Report")
-    ax.set_xlabel("Edición del informe")
-    ax.set_ylabel("Promedio de evaluación de vida (0–10)")
+    ax.plot(mexico["report_year"], mexico["life_evaluation"], marker="o", linewidth=2, label="Evaluación de vida")
+    if {"lower_95", "upper_95"}.issubset(mexico.columns):
+        available = mexico["lower_95"].notna() & mexico["upper_95"].notna()
+        interval_data = mexico.loc[available]
+        if not interval_data.empty:
+            yerr = [
+                interval_data["life_evaluation"] - interval_data["lower_95"],
+                interval_data["upper_95"] - interval_data["life_evaluation"],
+            ]
+            ax.errorbar(interval_data["report_year"], interval_data["life_evaluation"], yerr=yerr, fmt="none", capsize=4, linewidth=1.2, label="Intervalo de confianza del 95 %")
+    ax.set_title("Evaluación de vida de México - World Happiness Report")
+    ax.set_xlabel("Edición del informe (report_year)")
+    ax.set_ylabel("Promedio de evaluación de vida (0-10)")
     ax.set_xticks(mexico["report_year"].astype(int))
     ax.tick_params(axis="x", rotation=45)
     ax.grid(True, alpha=0.3)
+    ax.legend()
     fig.tight_layout()
+
     fig.savefig(SCORE_FIG, dpi=200)
     plt.close(fig)
 

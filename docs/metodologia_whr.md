@@ -34,6 +34,24 @@ Cada fila representa un país en un año de evaluación asociado a una edición 
 5. Los intervalos de confianza están disponibles en la serie para los años recientes, pero no para toda la serie histórica.
 6. La serie descargada corresponde a la versión retrospectiva asociada al WHR 2026. No debe presentarse como una transcripción inmutable de cada tabla publicada originalmente en su respectivo año. Para estudiar revisiones entre ediciones será necesario archivar y comparar los archivos originales de cada informe.
 
+## Auditoría de la serie incorporada
+
+La versión local del archivo `data/whr/ranking_mundial_2011_2025.csv` contiene 2,116 observaciones y 15 variables. La revisión de integridad no identificó registros duplicados por combinación de país y año (`country`-`year`).
+
+En el conjunto completo, el número de países y territorios por edición varía entre 137 y 158. Por tanto, las posiciones ordinales deben interpretarse en relación con la cobertura específica de cada edición y no como una escala de magnitud constante.
+
+Para México se identificaron 14 observaciones, correspondientes a los años de evaluación 2011, 2012 y 2014-2025, asociadas a las ediciones 2012, 2013 y 2015-2026. No hay una observación mexicana para el año de evaluación 2013 ni una edición 2014 en el archivo. Estas ausencias se conservan; no se interpolan ni se completan artificialmente.
+
+Los límites inferior y superior del intervalo de confianza del 95 % (`lower_95`, `upper_95`) están disponibles para México en las observaciones de 2019 a 2025. Para los años anteriores, los campos correspondientes están vacíos. En consecuencia, cualquier visualización de incertidumbre debe limitarse a los años con información disponible.
+
+Esta auditoría describe la estructura de la versión derivada incorporada al repositorio. No demuestra que las cifras sean idénticas a las publicadas originalmente en cada edición ni sustituye la consulta de los archivos históricos oficiales.
+
+## Representación de la incertidumbre
+
+La gráfica de evaluación de vida representa los intervalos de confianza del 95 % mediante barras de error, exclusivamente para las ediciones en las que se dispone de ambos límites (`lower_95`, `upper_95`). Las observaciones sin intervalos disponibles se conservan en la serie, pero no se les atribuye una estimación de incertidumbre.
+
+Durante la ejecución, el script comprueba que los límites estén disponibles por pares y que el límite inferior no supere al superior. Si detecta intervalos incompletos o invertidos, detiene el procesamiento para evitar generar una visualización inconsistente.
+
 ## Reproducción
 
 Desde la raíz del repositorio:
