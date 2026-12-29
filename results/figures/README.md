@@ -14,7 +14,9 @@ Las cinco visualizaciones generadas en etapas anteriores del análisis se conser
 | `grafica_eudaimonia_completa.png` | Presentación ampliada de los indicadores de eudaimonía. |
 | `grafica_afectos_completa.png` | Indicadores de estados afectivos positivos y negativos. |
 
-Por otra parte, el script `scripts/01_exploracion_biare.py` genera una colección adicional de cinco gráficas y archivos de resultados agregados en [`results/exploracion_automatica/`](../exploracion_automatica/). Ambas colecciones se mantienen separadas para distinguir las visualizaciones elaboradas en etapas anteriores de las salidas producidas mediante el procedimiento automatizado.
+Por otra parte, el script `scripts/01_exploracion_biare.py` genera seis gráficas y archivos de resultados agregados en [`results/exploracion_automatica/`](../exploracion_automatica/). Ambas colecciones se mantienen separadas para distinguir las visualizaciones elaboradas en etapas anteriores de las salidas producidas mediante el procedimiento automatizado.
+
+La colección automatizada incluye dos representaciones del bienestar eudaimónico: una construida con los once reactivos P3 en su formulación original y otra que armoniza la polaridad de P3_11 mediante la transformación `10 - P3_11`. Esta última es una decisión operativa del laboratorio y no una transformación oficial del INEGI ni una escala psicométrica validada. Ambas versiones se conservan para hacer explícitas las decisiones de operacionalización.
 
 ## Criterios de interpretación
 
@@ -24,7 +26,7 @@ En el análisis automatizado, las medias ponderadas se calculan mediante el fact
 
 Las gráficas no presentan errores estándar ni intervalos de confianza. Por tanto, sus resultados no deben interpretarse como estimaciones de precisión estadística.
 
-La cobertura del levantamiento corresponde a 32 áreas urbanas. En consecuencia, los resultados no deben generalizarse automáticamente a toda la población de México.
+La cobertura del levantamiento corresponde al agregado urbano de las 32 áreas consideradas en el diseño. En consecuencia, los resultados no deben generalizarse automáticamente a toda la población de México ni interpretarse como estimaciones representativas individuales para cada ciudad.
 
 ## Reproducibilidad
 

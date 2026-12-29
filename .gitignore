@@ -269,3 +269,9 @@ biare_viv_*.csv
 *.rdata
 *.parquet
 *.feather
+/reports/salud_mental_internacional/pdf_licencia_abierta/OMS_Mental_Health_Atlas_2011_eng.pdf
+# Respaldos locales de trabajo: no publicar
+/reports/salud_mental_internacional/catalogo_informes_salud_mental_2001_2026_respaldo.csv
+/scripts/01_exploracion_biare_respaldo_pre_contador.py
+/scripts/01_exploracion_biare_respaldo_pre_nota_metodologica.py
+/scripts/01_exploracion_biare_respaldo_pre_polaridad.py

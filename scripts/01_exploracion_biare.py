@@ -133,8 +133,17 @@ tabla = pd.DataFrame(resultados)
 # 4. INDICADORES COMPUESTOS
 # --------------------------------------------------
 
-# Eudaimonía: promedio individual de los once reactivos P3.
-datos["eudaimonia"] = datos[variables_p3].mean(
+# Promedio original: conserva la codificación de los once reactivos P3.
+datos["eudaimonia_original"] = datos[variables_p3].mean(
+    axis=1,
+    skipna=False
+)
+
+# Operacionalización exploratoria con polaridad armonizada.
+# P3_11 se invierte en la escala 0-10: 10 - P3_11.
+datos["P3_11_invertido"] = 10 - datos["P3_11"]
+variables_p3_armonizadas = [f"P3_{i}" for i in range(1, 11)] + ["P3_11_invertido"]
+datos["eudaimonia_polaridad_armonizada"] = datos[variables_p3_armonizadas].mean(
     axis=1,
     skipna=False
 )
@@ -157,7 +166,8 @@ datos["balance_afectivo"] = (
 )
 
 indicadores = [
-    "eudaimonia",
+    "eudaimonia_original",
+    "eudaimonia_polaridad_armonizada",
     "afectos_positivos",
     "afectos_negativos",
     "balance_afectivo"
@@ -222,13 +232,20 @@ tabla_compuestos.to_csv(
 NOTA_METODOLOGICA = (
     "Fuente: elaboración propia con microdatos BIARE, "
     "noviembre de 2024. Medias ponderadas mediante FAC_MOD. "
+    "En el promedio con polaridad armonizada, P3_11 se transforma "
+    "como 10 - P3_11 por decisión operativa del laboratorio; "
+    "no es una transformación oficial ni una escala validada por INEGI. "
     "No se presentan errores estándar ni intervalos de confianza."
 )
 
 grupos = {
-    "eudaimonia": {
+    "eudaimonia_original": {
         "variables": variables_p3,
-        "titulo": "BIARE 2024: puntuaciones medias de los reactivos de eudaimonía"
+        "titulo": "BIARE 2024: reactivos P3 en su codificación original"
+    },
+    "eudaimonia_polaridad_armonizada": {
+        "variables": variables_p3_armonizadas,
+        "titulo": "BIARE 2024: reactivos P3 con polaridad armonizada"
     },
     "afectos_positivos": {
         "variables": [f"P4_{i}" for i in range(1, 6)],
@@ -244,19 +261,28 @@ grupos = {
     }
 }
 
-
 # --------------------------------------------------
 # 7. GRÁFICAS DE MEDIAS PONDERADAS
 # --------------------------------------------------
-
 for nombre, configuracion in grupos.items():
 
     grupo = configuracion["variables"]
 
-    datos_grafica = (
-        tabla.set_index("variable")
-        .reindex(grupo)
-    )
+    tabla_grafica = tabla.set_index("variable").copy()
+
+    if nombre == "eudaimonia_polaridad_armonizada":
+        media_original = tabla_grafica.loc[
+            "P3_11", "media_ponderada_FAC_MOD"
+        ]
+        tabla_grafica.loc[
+            "P3_11", "media_ponderada_FAC_MOD"
+        ] = 10 - media_original
+
+        tabla_grafica = tabla_grafica.rename(
+            index={"P3_11": "P3_11_invertido"}
+        )
+
+    datos_grafica = tabla_grafica.reindex(grupo)
 
     fig, ax = plt.subplots(figsize=(11, 6))
 
@@ -267,7 +293,12 @@ for nombre, configuracion in grupos.items():
 
     ax.set_title(configuracion["titulo"], pad=15)
     ax.set_ylabel("Media ponderada (escala de 0 a 10)")
-    ax.set_xlabel("Reactivo")
+
+    if nombre == "eudaimonia_original":
+        ax.set_xlabel("Reactivo (P3_11 tiene polaridad inversa)")
+    else:
+        ax.set_xlabel("Reactivo")
+
     ax.set_ylim(0, 10)
     ax.set_yticks(range(0, 11, 2))
     ax.tick_params(axis="x", rotation=45)
@@ -291,7 +322,6 @@ for nombre, configuracion in grupos.items():
     )
 
     plt.close(fig)
-
 
 # --------------------------------------------------
 # 8. DISTRIBUCIÓN DE SATISFACCIÓN CON LA VIDA (P1)
@@ -350,8 +380,10 @@ fig.text(
     0.01, 0.01,
     "Fuente: elaboración propia con microdatos BIARE, "
     "noviembre de 2024. Frecuencias calculadas como suma de "
-    "FAC_MOD para cada respuesta. No representan el número "
-    "de entrevistas ni incluyen intervalos de confianza.",
+    "FAC_MOD para cada respuesta. Se refieren al agregado urbano "
+    "cubierto por el diseño del levantamiento; no representan "
+    "el total nacional ni estimaciones individuales para cada ciudad. "
+    "No representan el número de entrevistas ni incluyen intervalos de confianza.",
     ha="left",
     fontsize=8
 )
@@ -375,5 +407,5 @@ print("--------------------------------")
 print("Análisis terminado correctamente.")
 print("Resultados agregados guardados en:")
 print(salida)
-print("Gráficas generadas: 5")
+print("Gráficas generadas: 6")
 print("--------------------------------")
