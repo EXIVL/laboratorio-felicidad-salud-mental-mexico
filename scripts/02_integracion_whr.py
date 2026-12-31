@@ -102,7 +102,10 @@ def main():
 
     # Puntuación de evaluación de vida e intervalos de confianza (escala 0-10).
     fig, ax = plt.subplots(figsize=(11, 6))
-    ax.plot(mexico["report_year"], mexico["life_evaluation"], marker="o", linewidth=2, label="Evaluación de vida")
+    grupos = (mexico["report_year"].diff().fillna(1) > 1).cumsum()
+    for i, (_, segmento) in enumerate(mexico.groupby(grupos)):
+        ax.plot(segmento["report_year"], segmento["life_evaluation"], marker="o", linewidth=2, color="C0",
+                label="Evaluación de vida" if i == 0 else None)
     if {"lower_95", "upper_95"}.issubset(mexico.columns):
         available = mexico["lower_95"].notna() & mexico["upper_95"].notna()
         interval_data = mexico.loc[available]
@@ -112,12 +115,16 @@ def main():
                 interval_data["upper_95"] - interval_data["life_evaluation"],
             ]
             ax.errorbar(interval_data["report_year"], interval_data["life_evaluation"], yerr=yerr, fmt="none", capsize=4, linewidth=1.2, label="Intervalo de confianza del 95 %")
-    ax.set_title("Evaluación de vida de México - World Happiness Report")
-    ax.set_xlabel("Edición del informe (report_year)")
-    ax.set_ylabel("Promedio de evaluación de vida (0-10)")
+    ax.set_ylim(0, 10)
+    ax.set_title("Evaluación de vida de México (2012-2026)", fontsize=14, pad=16)
+    ax.set_xlabel("Edición del World Happiness Report")
+    ax.set_ylabel("Promedio de evaluación de vida (escala 0-10)")
     ax.set_xticks(mexico["report_year"].astype(int))
     ax.tick_params(axis="x", rotation=45)
     ax.grid(True, alpha=0.3)
+    ultima = mexico.iloc[-1]
+    ax.annotate(f"2026: {ultima[chr(108)+chr(105)+chr(102)+chr(101)+chr(95)+chr(101)+chr(118)+chr(97)+chr(108)+chr(117)+chr(97)+chr(116)+chr(105)+chr(111)+chr(110)]:.3f}", (ultima["report_year"], ultima["life_evaluation"]), xytext=(-12, 14), textcoords="offset points", ha="right", fontsize=9)
+    ax.text(0.01, 0.02, "Los intervalos de confianza del 95 % se muestran solo para los años disponibles.", transform=ax.transAxes, fontsize=8)
     ax.legend()
     fig.tight_layout()
 
