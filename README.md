@@ -191,8 +191,9 @@ El laboratorio incorpora una línea de seguimiento de la posición de México en
 
 La edición del informe y el año de evaluación se conservan en variables distintas. Las posiciones son relativas al número de países incluidos en cada edición. La serie disponible corresponde a la versión retrospectiva del WHR 2026; no sustituye el archivo de cada edición original ni permite por sí sola estudiar todas las revisiones históricas. Los archivos originales y la información ampliada de Gallup no se redistribuyen en este repositorio.
 
-Para reproducir el análisis, ejecutar `py scripts/02_integracion_whr.py` desde la raíz del proyecto. Para descargar la versión más reciente de la tabla derivada, ejecutar `py scripts/02_integracion_whr.py --actualizar-fuente`.
+**Alcance interpretativo.** La variable `life_evaluation` representa el promedio de evaluación de vida mediante la escalera de Cantril, en una escala de 0 a 10. No equivale a una medición integral de la felicidad, el bienestar en todas sus dimensiones ni la salud mental de la población mexicana. La posición en el ranking es relativa y depende también de los resultados y de la cobertura de países de cada edición; por ello, un cambio de puesto no debe interpretarse como un cambio equivalente en la puntuación. Las observaciones corresponden a los periodos de referencia descritos en la metodología y no necesariamente a una medición puntual realizada durante el año de publicación del informe.
 
+Para reproducir el análisis, ejecutar `py scripts/02_integracion_whr.py` desde la raíz del proyecto. Para descargar la versión más reciente de la tabla derivada, ejecutar `py scripts/02_integracion_whr.py --actualizar-fuente`.
 
 ## 13. Corpus documental internacional sobre salud mental (2001–2026)
 

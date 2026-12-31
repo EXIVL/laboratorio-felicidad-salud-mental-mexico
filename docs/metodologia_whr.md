@@ -34,6 +34,18 @@ Cada fila representa un país en un año de evaluación asociado a una edición 
 5. Los intervalos de confianza están disponibles en la serie para los años recientes, pero no para toda la serie histórica.
 6. La serie descargada corresponde a la versión retrospectiva asociada al WHR 2026. No debe presentarse como una transcripción inmutable de cada tabla publicada originalmente en su respectivo año. Para estudiar revisiones entre ediciones será necesario archivar y comparar los archivos originales de cada informe.
 
+## Alcance conceptual e interpretación
+
+La variable `life_evaluation` recoge la evaluación que las personas hacen de sus propias vidas mediante la escalera de Cantril, representada en una escala de 0 a 10. Es una dimensión específica del bienestar subjetivo; no constituye por sí sola una medición integral de la felicidad ni de todas las dimensiones del bienestar.
+
+Tampoco es un indicador clínico ni una medida directa de salud mental. Por tanto, los resultados no permiten inferir prevalencias de trastornos, diagnósticos, ni el estado de salud mental de la población mexicana.
+
+La puntuación media y la posición ordinal responden a preguntas distintas. La puntuación expresa el promedio de evaluación de vida registrado para México; la posición expresa su lugar relativo frente a los demás países y territorios incluidos en una edición. Esta última puede cambiar por variaciones en los resultados de otros países o en la cobertura de la clasificación, incluso cuando la puntuación mexicana no cambia en la misma proporción.
+
+Las observaciones deben leerse de acuerdo con sus periodos de referencia. Desde 2012, los valores suelen corresponder a promedios de tres años que terminan en el año de evaluación y se publican en el informe siguiente. En consecuencia, el año de edición no debe confundirse con el año o periodo en que se recogieron las evaluaciones.
+
+Este seguimiento es descriptivo. No identifica por sí mismo las causas de los cambios observados ni permite atribuirlos a políticas públicas, condiciones económicas u otros factores. Los componentes explicativos publicados por el WHR tampoco deben interpretarse como pruebas causales.
+
 ## Auditoría de la serie incorporada
 
 La versión local del archivo `data/whr/ranking_mundial_2011_2025.csv` contiene 2,116 observaciones y 15 variables. La revisión de integridad no identificó registros duplicados por combinación de país y año (`country`-`year`).
